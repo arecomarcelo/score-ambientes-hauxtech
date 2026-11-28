@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-28T18:16:13-03:00",
+  "updated_at": "2026-11-28T18:40:01-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -24,9 +24,9 @@
       "label": "Oficial",
       "descricao": "Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.",
       "implantacao": {
-        "percentual": 97,
+        "percentual": 82,
         "atual": 297,
-        "total": 307,
+        "total": 362,
         "unidade": "apps + ferramentas"
       },
       "implantacao_sga": {
@@ -36,15 +36,15 @@
         "unidade": "itens"
       },
       "implantacao_ferramentas": {
-        "percentual": 95,
+        "percentual": 76,
         "atual": 209,
-        "total": 219,
+        "total": 274,
         "unidade": "etapas"
       },
       "implantacao_com_guarda_chuva": {
-        "percentual": 97,
+        "percentual": 83,
         "atual": 312,
-        "total": 322,
+        "total": 377,
         "unidade": "apps + ferramentas + guarda-chuva"
       },
       "atualizacao": {
@@ -521,6 +521,20 @@
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
+      "ordem": 999,
+      "api": null
+    },
+    {
+      "nome": "monitor-oficial-mobile",
+      "ambiente": "oficial",
+      "categoria": "Ferramenta Auxiliar",
+      "subtitulo": "Não Iniciada",
+      "implantacao": 0,
+      "atualizacao": null,
+      "fidelidade": null,
+      "auditada": null,
+      "status": "Não Iniciada",
+      "leitura": "Ainda não iniciada.",
       "ordem": 999,
       "api": null
     },
