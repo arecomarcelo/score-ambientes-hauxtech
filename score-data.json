@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-29T14:27:40-03:00",
+  "updated_at": "2026-11-29T19:37:44-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -24,9 +24,9 @@
       "label": "Oficial",
       "descricao": "Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.",
       "implantacao": {
-        "percentual": 82,
-        "atual": 298,
-        "total": 362,
+        "percentual": 84,
+        "atual": 300,
+        "total": 357,
         "unidade": "apps + ferramentas"
       },
       "implantacao_sga": {
@@ -36,15 +36,15 @@
         "unidade": "itens"
       },
       "implantacao_ferramentas": {
-        "percentual": 77,
-        "atual": 210,
-        "total": 274,
+        "percentual": 79,
+        "atual": 212,
+        "total": 269,
         "unidade": "etapas"
       },
       "implantacao_com_guarda_chuva": {
-        "percentual": 83,
-        "atual": 313,
-        "total": 377,
+        "percentual": 85,
+        "atual": 315,
+        "total": 372,
         "unidade": "apps + ferramentas + guarda-chuva"
       },
       "atualizacao": {
@@ -486,13 +486,13 @@
       "nome": "estoque-mobile",
       "ambiente": "oficial",
       "categoria": "Ferramenta Auxiliar",
-      "subtitulo": "Desenvolvimento",
-      "implantacao": 83,
+      "subtitulo": "Em Produção",
+      "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
-      "auditada": null,
-      "status": "Desenvolvimento",
-      "leitura": "Em avanço no consolidado atual.",
+      "fidelidade": 100,
+      "auditada": true,
+      "status": "Em Produção",
+      "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 999,
       "api": null
     },
