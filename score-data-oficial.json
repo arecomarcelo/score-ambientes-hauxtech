@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-01T09:58:54-03:00",
+  "updated_at": "2026-12-01T17:29:34-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "oficial": {
       "label": "Oficial",
       "descricao": "Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.",
       "implantacao": {
-        "percentual": 68,
+        "percentual": 53,
         "atual": 337,
-        "total": 498,
+        "total": 630,
         "unidade": "apps + ferramentas"
       },
       "implantacao_sga": {
@@ -19,15 +19,15 @@
         "unidade": "itens"
       },
       "implantacao_ferramentas": {
-        "percentual": 61,
+        "percentual": 46,
         "atual": 249,
-        "total": 410,
+        "total": 542,
         "unidade": "etapas"
       },
       "implantacao_com_guarda_chuva": {
-        "percentual": 69,
+        "percentual": 55,
         "atual": 352,
-        "total": 513,
+        "total": 645,
         "unidade": "apps + ferramentas + guarda-chuva"
       },
       "atualizacao": {
@@ -270,6 +270,20 @@
       "api": null
     },
     {
+      "nome": "inventario-mobile",
+      "ambiente": "oficial",
+      "categoria": "Ferramenta Auxiliar",
+      "subtitulo": "Não Iniciada",
+      "implantacao": 0,
+      "atualizacao": null,
+      "fidelidade": null,
+      "auditada": null,
+      "status": "Não Iniciada",
+      "leitura": "Ainda não iniciada.",
+      "ordem": 999,
+      "api": null
+    },
+    {
       "nome": "monitor-oficial",
       "ambiente": "oficial",
       "categoria": "Ferramenta Auxiliar",
@@ -308,6 +322,20 @@
       "auditada": null,
       "status": "Em Produção — automação diária entregue no Slack desde 30/09/2026",
       "leitura": "Concluída no consolidado atual.",
+      "ordem": 999,
+      "api": null
+    },
+    {
+      "nome": "rh-mobile",
+      "ambiente": "oficial",
+      "categoria": "Ferramenta Auxiliar",
+      "subtitulo": "Não Iniciada",
+      "implantacao": 0,
+      "atualizacao": null,
+      "fidelidade": null,
+      "auditada": null,
+      "status": "Não Iniciada",
+      "leitura": "Ainda não iniciada.",
       "ordem": 999,
       "api": null
     },
