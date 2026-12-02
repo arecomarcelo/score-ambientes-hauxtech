@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-02T11:16:55-03:00",
+  "updated_at": "2026-12-02T13:13:43-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "oficial": {
@@ -8,7 +8,7 @@
       "descricao": "Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.",
       "implantacao": {
         "percentual": 43,
-        "atual": 337,
+        "atual": 338,
         "total": 788,
         "unidade": "apps + ferramentas"
       },
@@ -20,13 +20,13 @@
       },
       "implantacao_ferramentas": {
         "percentual": 36,
-        "atual": 249,
+        "atual": 250,
         "total": 700,
         "unidade": "etapas"
       },
       "implantacao_com_guarda_chuva": {
         "percentual": 44,
-        "atual": 352,
+        "atual": 353,
         "total": 803,
         "unidade": "apps + ferramentas + guarda-chuva"
       },
@@ -231,12 +231,12 @@
       "nome": "administracao-mobile",
       "ambiente": "oficial",
       "categoria": "Ferramenta Auxiliar",
-      "subtitulo": "Em Desenvolvimento — Dashboard publicado; APK debug em homologação",
-      "implantacao": 10,
+      "subtitulo": "Em Desenvolvimento",
+      "implantacao": 11,
       "atualizacao": null,
       "fidelidade": null,
       "auditada": null,
-      "status": "Em Desenvolvimento — Dashboard publicado; APK debug em homologação",
+      "status": "Em Desenvolvimento",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null
