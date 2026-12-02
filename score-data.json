@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-01T17:29:34-03:00",
+  "updated_at": "2026-12-02T11:16:55-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -24,9 +24,9 @@
       "label": "Oficial",
       "descricao": "Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.",
       "implantacao": {
-        "percentual": 53,
+        "percentual": 43,
         "atual": 337,
-        "total": 630,
+        "total": 788,
         "unidade": "apps + ferramentas"
       },
       "implantacao_sga": {
@@ -36,15 +36,15 @@
         "unidade": "itens"
       },
       "implantacao_ferramentas": {
-        "percentual": 46,
+        "percentual": 36,
         "atual": 249,
-        "total": 542,
+        "total": 700,
         "unidade": "etapas"
       },
       "implantacao_com_guarda_chuva": {
-        "percentual": 55,
+        "percentual": 44,
         "atual": 352,
-        "total": 645,
+        "total": 803,
         "unidade": "apps + ferramentas + guarda-chuva"
       },
       "atualizacao": {
@@ -497,6 +497,20 @@
       "api": null
     },
     {
+      "nome": "comex-mobile",
+      "ambiente": "oficial",
+      "categoria": "Ferramenta Auxiliar",
+      "subtitulo": "Não Iniciada",
+      "implantacao": 0,
+      "atualizacao": null,
+      "fidelidade": null,
+      "auditada": null,
+      "status": "Não Iniciada",
+      "leitura": "Ainda não iniciada.",
+      "ordem": 999,
+      "api": null
+    },
+    {
       "nome": "estoque-mobile",
       "ambiente": "oficial",
       "categoria": "Ferramenta Auxiliar",
@@ -563,6 +577,20 @@
       "auditada": null,
       "status": "Não Iniciada",
       "leitura": "Em avanço no consolidado atual.",
+      "ordem": 999,
+      "api": null
+    },
+    {
+      "nome": "oficial-ai-mobile",
+      "ambiente": "oficial",
+      "categoria": "Ferramenta Auxiliar",
+      "subtitulo": "Não Iniciada",
+      "implantacao": 0,
+      "atualizacao": null,
+      "fidelidade": null,
+      "auditada": null,
+      "status": "Não Iniciada",
+      "leitura": "Ainda não iniciada.",
       "ordem": 999,
       "api": null
     },
