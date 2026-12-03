@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-03T13:12:10-03:00",
+  "updated_at": "2026-12-03T15:07:18-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "oficial": {
       "label": "Oficial",
       "descricao": "Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.",
       "implantacao": {
-        "percentual": 43,
+        "percentual": 44,
         "atual": 345,
-        "total": 799,
+        "total": 790,
         "unidade": "apps + ferramentas"
       },
       "implantacao_sga": {
@@ -19,15 +19,15 @@
         "unidade": "itens"
       },
       "implantacao_ferramentas": {
-        "percentual": 36,
+        "percentual": 37,
         "atual": 257,
-        "total": 711,
+        "total": 702,
         "unidade": "etapas"
       },
       "implantacao_com_guarda_chuva": {
-        "percentual": 44,
+        "percentual": 45,
         "atual": 360,
-        "total": 814,
+        "total": 805,
         "unidade": "apps + ferramentas + guarda-chuva"
       },
       "atualizacao": {
