@@ -13,6 +13,7 @@ Uso (na raiz do repositório):
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -58,7 +59,12 @@ def agrega():
         "schema_version": hx.get("schema_version") or of.get("schema_version"),
         "updated_at": max(hx["updated_at"], of["updated_at"]),
         "source_label": hx.get("source_label") or of.get("source_label"),
-        "ambientes": {"hauxtech": hx["ambientes"]["hauxtech"], "oficial": of["ambientes"]["oficial"]},
+        # cada ambiente leva os próprios destaques e notas: a landing mostra uma página por
+        # ambiente desde 04/12/2026 (as listas gerais abaixo ficam para compatibilidade)
+        "ambientes": {
+            "hauxtech": {**hx["ambientes"]["hauxtech"], "insights": hx.get("insights", []), "notas": hx.get("notas", [])},
+            "oficial": {**of["ambientes"]["oficial"], "insights": of.get("insights", []), "notas": of.get("notas", [])},
+        },
         "apps": hx["apps"] + of["apps"],
         "insights": sem_repetir(hx.get("insights", []), of.get("insights", [])),
         # as notas gerais do Oficial vêm primeiro, mantendo a ordem que a landing já exibia
@@ -66,6 +72,8 @@ def agrega():
     }
     bruto = json.dumps(payload, ensure_ascii=False)
     encontrados = [p for p in PROIBIDOS if p in bruto]
+    if re.search(r"\bSGA\b", bruto):
+        encontrados.append("referência ao SGA (desativado em 16/11/2026)")
     if encontrados:
         sys.exit("❌ conteúdo sensível no payload agregado: " + ", ".join(encontrados))
     if len(payload["apps"]) < MIN_APPS:

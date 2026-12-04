@@ -1,1018 +1,278 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Score de Ambientes — HauxTech</title>
-  <meta name="description" content="Painel público de acompanhamento dos percentuais de implantação, atualização e fidelidade dos ambientes HauxTech e Oficial.">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0f1117;
-      --bg-soft: #14161f;
-      --panel: #191c27;
-      --panel-2: #202432;
-      --ink: #f4f6fb;
-      --muted: #a8b0c3;
-      --subtle: #70788d;
-      --line: rgba(255,255,255,.10);
-      --line-strong: rgba(255,255,255,.18);
-      --haux: #50fa7b;
-      --haux-soft: rgba(80,250,123,.16);
-      --oficial: #f7c948;
-      --oficial-soft: rgba(247,201,72,.16);
-      --cyan: #8be9fd;
-      --purple: #bd93f9;
-      --red: #ff6b86;
-      --orange: #ffb86c;
-      --ok: #50fa7b;
-      --radius-lg: 28px;
-      --radius-md: 18px;
-      --shadow: 0 22px 70px rgba(0,0,0,.34);
-      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      --sans: "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--sans);
-      background:
-        radial-gradient(circle at top left, rgba(80,250,123,.10), transparent 30rem),
-        radial-gradient(circle at top right, rgba(247,201,72,.10), transparent 34rem),
-        linear-gradient(180deg, #0f1117 0%, #11131c 58%, #0b0d13 100%);
-      color: var(--ink);
-    }
-
-    a { color: inherit; }
-
-    .page {
-      width: min(1440px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 32px 0 56px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(20,22,31,.72);
-      backdrop-filter: blur(18px);
-      position: sticky;
-      top: 14px;
-      z-index: 20;
-      box-shadow: 0 12px 35px rgba(0,0,0,.24);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: rgba(7,12,20,.76);
-      border: 1px solid rgba(139,233,253,.22);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      box-shadow: 0 0 28px rgba(139,233,253,.16);
-      flex: 0 0 auto;
-    }
-
-    .brand-mark img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 0 9px rgba(139,233,253,.20));
-    }
-
-    .brand strong { display: block; font-size: 14px; letter-spacing: .02em; }
-    .brand span { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .nav a, .filter-btn {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.035);
-      color: var(--muted);
-      min-height: 38px;
-      padding: 0 14px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 650;
-      font-size: 12px;
-      cursor: pointer;
-      transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
-    }
-
-    .nav a:hover, .filter-btn:hover, .filter-btn.is-active {
-      color: var(--ink);
-      background: rgba(255,255,255,.07);
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
-    }
-
-    .summary {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .summary-title {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .summary-board {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(145deg, rgba(25,28,39,.92), rgba(14,17,25,.92));
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-    }
-
-    .summary-board::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at top left, rgba(139,233,253,.10), transparent 20rem),
-        radial-gradient(circle at bottom right, rgba(189,147,249,.08), transparent 18rem);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      width: max-content;
-      color: var(--cyan);
-      border: 1px solid rgba(139,233,253,.30);
-      background: rgba(139,233,253,.08);
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: .10em;
-      text-transform: uppercase;
-      box-shadow: 0 0 0 1px rgba(139,233,253,.035), 0 0 28px rgba(139,233,253,.06);
-    }
-
-    .executive-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      padding: 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .metric {
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: rgba(255,255,255,.045);
-      padding: 22px;
-      min-height: 174px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
-    }
-
-    .metric b {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .metric strong {
-      display: block;
-      margin-top: 10px;
-      font-size: clamp(46px, 5vw, 64px);
-      line-height: .9;
-      letter-spacing: -.04em;
-    }
-
-    .metric small { color: var(--subtle); font-size: 12px; }
-    .metric.haux strong { color: var(--haux); }
-    .metric.oficial strong { color: var(--oficial); }
-    .metric.fidelidade strong { color: var(--purple); }
-    .metric.atencao strong { color: var(--orange); }
-
-    section { margin-top: 26px; }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin: 0 0 14px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(24px, 3vw, 42px);
-      letter-spacing: -.04em;
-    }
-
-    .section-head p { margin: 6px 0 0; color: var(--muted); line-height: 1.5; max-width: 760px; }
-
-    .environment-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .env-panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: rgba(25,28,39,.82);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .env-header {
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr);
-      gap: 20px;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .dial {
-      --value: 0;
-      --accent: var(--cyan);
-      width: 150px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at center, var(--panel) 0 58%, transparent 59%),
-        conic-gradient(var(--accent) calc(var(--value) * 1%), rgba(255,255,255,.08) 0);
-      display: grid;
-      place-items: center;
-      position: relative;
-      box-shadow: inset 0 0 0 1px var(--line);
-    }
-
-    .dial::after {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 50%;
-    }
-
-    .dial span { font-size: 34px; font-weight: 850; letter-spacing: -.05em; }
-    .dial small { display: block; color: var(--subtle); font-size: 11px; text-align: center; letter-spacing: .08em; text-transform: uppercase; }
-
-    .env-title h3 { margin: 0; font-size: 30px; letter-spacing: -.035em; }
-    .env-title p { margin: 8px 0 0; color: var(--muted); line-height: 1.55; }
-
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding: 16px 24px 24px;
-    }
-
-    .kpi {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.035);
-      border-radius: 18px;
-      padding: 14px;
-    }
-
-    .kpi small { display: block; color: var(--muted); font-weight: 750; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-    .kpi strong { display: block; margin-top: 9px; font-size: 26px; letter-spacing: -.035em; }
-    .kpi span { color: var(--subtle); font-size: 12px; }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .table-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: rgba(25,28,39,.86);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 1040px;
-    }
-
-    thead th {
-      color: var(--muted);
-      background: rgba(255,255,255,.035);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      text-align: left;
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--line);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 15px 18px;
-      border-bottom: 1px solid rgba(255,255,255,.065);
-      vertical-align: middle;
-      color: #e8ebf4;
-    }
-
-    tbody tr { transition: background .16s ease; }
-    tbody tr:hover { background: rgba(255,255,255,.035); }
-    tbody tr.is-hidden { display: none; }
-
-    .app-name { font-weight: 800; letter-spacing: -.01em; }
-    .app-sub { display: block; margin-top: 3px; color: var(--subtle); font-size: 12px; font-weight: 500; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      background: rgba(255,255,255,.035);
-    }
-
-    .badge.haux { color: var(--haux); background: var(--haux-soft); border-color: rgba(80,250,123,.28); }
-    .badge.oficial { color: var(--oficial); background: var(--oficial-soft); border-color: rgba(247,201,72,.28); }
-    .badge.na { color: var(--subtle); }
-    .badge.ok { color: var(--ok); border-color: rgba(80,250,123,.26); }
-    .badge.warn { color: var(--orange); border-color: rgba(255,184,108,.28); }
-    .badge.zero { color: var(--red); border-color: rgba(255,107,134,.28); }
-
-    .progress-cell {
-      min-width: 210px;
-    }
-
-    .progress-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .bar {
-      --value: 0%;
-      --accent: var(--cyan);
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.08);
-      overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
-    }
-
-    .bar > span {
-      display: block;
-      height: 100%;
-      width: var(--value);
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 72%, white));
-      transition: width .8s cubic-bezier(.2,.8,.2,1);
-    }
-
-    .site-footer {
-      margin-top: 28px;
-      padding: 12px 0 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      min-height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .footer-brand, .footer-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .footer-brand img {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(139,233,253,.18));
-    }
-
-    .footer-brand strong { color: var(--cyan); font-weight: 850; }
-    .footer-meta { color: #9fb0ce; text-align: right; }
-    .footer-dot { color: var(--cyan); opacity: .72; }
-
-    .env-boards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .env-board {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(145deg, rgba(25,28,39,.92), rgba(14,17,25,.92));
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .env-board-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--line);
-      background: linear-gradient(135deg, rgba(255,255,255,.04), transparent);
-    }
-
-    .env-board-header h3 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 850;
-      letter-spacing: -.02em;
-      color: var(--accent, var(--cyan));
-    }
-
-    .env-board-header::before {
-      content: "";
-      display: block;
-      width: 100%;
-      height: 3px;
-      border-radius: 0 0 3px 3px;
-      background: var(--accent, var(--cyan));
-      margin: -18px 0 14px;
-      opacity: .72;
-    }
-
-    .env-board-cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      padding: 18px 22px 22px;
-    }
-
-    .env-board-card {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: rgba(255,255,255,.04);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
-    }
-
-    .env-board-card b {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .env-board-card strong {
-      display: block;
-      font-size: clamp(32px, 3.5vw, 44px);
-      line-height: .9;
-      letter-spacing: -.04em;
-      color: var(--ink);
-    }
-
-    .env-board-card small {
-      color: var(--subtle);
-      font-size: 12px;
-    }
-
-    .env-board-card[data-env-metric="implantacao"] strong { color: var(--haux); }
-    .env-board-card[data-env-metric="atualizacao"] strong { color: var(--cyan); }
-    .env-board-card[data-env-metric="fidelidade"] strong { color: var(--purple); }
-    .env-board-card[data-env-metric="auditado"] strong { color: var(--oficial); }
-
-    @media (max-width: 1100px) {
-      .summary, .environment-grid, .env-boards { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 760px) {
-      .page { width: min(100% - 24px, 1440px); padding-top: 14px; }
-      .topbar { align-items: flex-start; border-radius: 22px; position: static; flex-direction: column; }
-      .nav { justify-content: flex-start; }
-      .executive-grid, .kpis { grid-template-columns: 1fr; }
-      .env-header { grid-template-columns: 1fr; }
-      .dial { width: 132px; }
-      .section-head { align-items: flex-start; flex-direction: column; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .footer-meta { text-align: left; flex-wrap: wrap; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score de Ambientes — HauxTech</title>
+<meta name="description" content="Painel público de acompanhamento da implantação das aplicações dos ambientes HauxTech e Oficial.">
+<style>
+/* VOICE work: painel de acompanhamento lido por quem gere os dois ambientes
+   IDEA o Score de Ambientes em três páginas (visão geral, HauxTech, Oficial), layout de 04/12/2026
+   PICTURE dois anéis de implantação lado a lado na visão geral; nas páginas de ambiente, a lista de apps agrupada por tipo
+   COLOUR fundo #0f1117 da landing atual, verde HauxTech #50fa7b, amarelo Oficial #f7c948, ciano de apoio
+   TYPE a pilha sans da landing atual (Segoe UI/Roboto/Ubuntu)
+   LAYOUT laptop: cabeçalho + duas colunas; 720px: colunas mantidas; celular: tudo empilhado */
+:root{color-scheme:dark;--bg:#0f1117;--panel:#171a24;--panel2:#1e2230;--ink:#f4f6fb;--muted:#a8b0c3;--subtle:#7b839a;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);--haux:#50fa7b;--oficial:#f7c948;--cyan:#8be9fd;--orange:#ffb86c;--red:#ff6b86;--acc:var(--cyan);--sans:"Segoe UI",Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 var(--sans);overflow-x:clip}
+a{color:inherit}
+.wrap{width:min(1240px,calc(100% - 32px));margin:0 auto}
+.top{position:sticky;top:0;z-index:10;background:rgba(15,17,23,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand img{width:36px;height:36px;object-fit:contain}
+.brand b{display:block;font-size:15px}
+.brand small{display:block;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;font-weight:650;font-size:14px}
+.nav a:hover{color:var(--ink);border-color:var(--line2)}
+.nav a[aria-current=page]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.nav i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.upd{color:var(--subtle);font-size:13px;white-space:nowrap}
+main{padding:28px 0 40px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;margin:0}
+.lead{color:var(--muted);margin:0 0 24px;max-width:70ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+/* visão geral */
+.envs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.env{padding:24px;display:grid;gap:20px;border-top:3px solid var(--acc)}
+.env-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{--v:0;width:148px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--panel) 0 60%,transparent 61%),conic-gradient(var(--acc) calc(var(--v)*1%),rgba(255,255,255,.08) 0);display:grid;place-items:center;text-align:center}
+.ring b{display:block;font-size:36px;letter-spacing:-.04em;line-height:1}
+.ring small{color:var(--muted);font-size:13px}
+.env-head h2{font-size:26px;color:var(--acc)}
+.env-head p{margin:6px 0 0;color:var(--muted)}
+.split{display:grid;gap:8px;margin-top:12px}
+.split div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.split span:last-child{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar>i{display:block;height:100%;width:var(--w);background:var(--acc);border-radius:inherit}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.mini{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mini small{display:block;color:var(--muted);font-size:13px}
+.mini b{display:block;font-size:24px;letter-spacing:-.02em;margin-top:2px}
+.mini span{color:var(--subtle);font-size:13px}
+.stack{display:flex;height:12px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.06)}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend em{font-style:normal;color:var(--ink);font-weight:700}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.types{display:flex;flex-wrap:wrap;gap:6px}
+.types span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.go{justify-self:start;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--acc);color:#10131b;font-weight:750;text-decoration:none}
+/* página do ambiente */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:24px;border-top:3px solid var(--acc);margin-bottom:20px}
+.hero .minis{margin-top:14px}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:12px;margin-bottom:28px}
+.ins{padding:14px 16px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 14px 14px 0}
+.ins b{display:block}
+.ins p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.bar-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 14px var(--sans);cursor:pointer}
+.pill:hover{color:var(--ink);border-color:var(--line2)}
+.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#10131b}
+.pill em{font-style:normal;opacity:.7;margin-left:4px}
+.flt{display:flex;gap:8px;flex-wrap:wrap}
+select,input[type=search]{min-height:40px;font:16px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:0 12px}
+input[type=search]{width:14em}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.group{margin-bottom:26px}
+.group-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.group-h small{color:var(--subtle);font-size:13px}
+.sub-h{color:var(--muted);font-size:13px;font-weight:700;margin:14px 0 8px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.row.zero{opacity:.72}
+.nm b{display:block;font-size:15px}
+.nm small{display:block;color:var(--subtle);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:10px;align-items:center}
+.prog span{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:8px}
+.card{padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:grid;gap:8px}
+.seals{display:flex;flex-wrap:wrap;gap:5px}
+.seal{font-size:12.5px;line-height:1;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--subtle);white-space:nowrap}
+.seal.on{color:var(--haux);border-color:rgba(80,250,123,.35);background:rgba(80,250,123,.08)}
+.seal.off{color:var(--orange);border-color:rgba(255,184,108,.35)}
+.st{font-size:12.5px;padding:4px 9px;border-radius:999px;white-space:nowrap;justify-self:start}
+.st.prod{color:var(--haux);background:rgba(80,250,123,.10)}
+.st.dev{color:var(--cyan);background:rgba(139,233,253,.10)}
+.st.ni{color:var(--subtle);background:rgba(255,255,255,.06)}
+.empty{color:var(--muted);padding:20px;text-align:center}
+.notes{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.notes ul{margin:6px 0 0;padding-left:18px}
+footer{border-top:1px solid var(--line);color:var(--subtle);font-size:13px;padding:16px 0 28px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.envs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .seals{grid-column:1/-1}}
+@media(max-width:600px){.env-head,.hero{grid-template-columns:minmax(0,1fr)}.ring{width:124px}.row{grid-template-columns:minmax(0,1fr)}.upd{display:none}input[type=search]{width:100%}.flt{width:100%}}
+@media(prefers-reduced-motion:no-preference){.bar>i,.stack i{animation:grow .7s ease-out}@keyframes grow{from{transform:scaleX(0);transform-origin:left}}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <header class="topbar" aria-label="Navegação do relatório">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><img src="assets/logo-hauxtech.png" alt=""></div>
-        <div>
-          <strong>Score de Ambientes</strong>
-          <span>HauxTech Soluções · Oficial Sport</span>
-        </div>
-      </div>
-      <nav class="nav" aria-label="Seções">
-        <a href="#resumo">Resumo</a>
-        <a href="#ambientes">Ambientes</a>
-        <a href="#aplicacoes">Aplicações</a>
-        <a href="#gargalos">Gargalos</a>
-      </nav>
-    </header>
+<header class="top"><div class="wrap">
+  <div class="brand"><img src="assets/logo-hauxtech.png" alt=""><div><b>Score de Ambientes</b><small>HauxTech Soluções · Oficial Sport</small></div></div>
+  <nav class="nav" aria-label="Páginas">
+    <a href="#visao-geral" data-p="visao-geral">Visão geral</a>
+    <a href="#hauxtech" data-p="hauxtech"><i style="background:var(--haux)"></i>HauxTech</a>
+    <a href="#oficial" data-p="oficial"><i style="background:var(--oficial)"></i>Oficial</a>
+  </nav>
+  <span class="upd" id="upd">carregando…</span>
+</div></header>
+<main class="wrap" id="view"><p class="empty">Carregando dados…</p></main>
+<footer><div class="wrap"><span>© 2026 HauxTech. Todos os direitos reservados.</span><span>Tecnologia com Espírito · Goiânia, Brasil</span></div></footer>
+<script>
+{
+const ENV={hauxtech:{label:'HauxTech',acc:'var(--haux)'},oficial:{label:'Oficial',acc:'var(--oficial)'}};
+const TIPOS=[['web','Web'],['mobile','Mobile'],['desktop','Desktop'],['servico','Serviços e módulos'],['estrutura','Portal e estrutura']];
+const SERV=['monitor-vps','rpa','relatorios','chamados'],ESTR=['portal_hauxtech','multi-aplicacao'];
+// reserva para payloads antigos (schema 1.x), sem tipo/nome_exibicao
+const tipoDe=a=>a.tipo||(/-mobile$|Mobile$/.test(a.nome)?'mobile':/Desktop$/.test(a.nome)?'desktop':SERV.includes(a.nome)?'servico':ESTR.includes(a.nome)?'estrutura':'web');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+let D=null;const state={hauxtech:{tipo:'todos',sit:'todas',q:''},oficial:{tipo:'todos',sit:'todas',q:''}};
 
-    <section class="summary" id="resumo">
-      <div class="summary-title">
-        <span class="eyebrow">Relatório visual consolidado</span>
-      </div>
+function prep(a,todos){
+  const nome=a.nome_exibicao||a.nome,tipo=tipoDe(a);
+  const imp=a.implantacao;
+  const sit=imp===null||imp===undefined||imp===100?'fin':imp===0?'ni':'and';
+  const sub=String(a.subtitulo||a.status||'');
+  const curto=sub.split(/ \(| · | — /)[0];
+  const st=/Produção|Finalizado|Implementado/.test(curto)?'prod':/Desenvolvimento|Planejamento/.test(curto)?'dev':'ni';
+  let pai='';
+  if(tipo==='mobile'&&/ Mobile$/.test(nome)){const base=nome.replace(/ Mobile$/,'');if(todos.some(x=>(x.nome_exibicao||x.nome)===base))pai='Versão móvel de '+base;}
+  return {...a,nome,slug:a.nome,tipo,sit,sub,curto,st,pai};
+}
+function seals(a){
+  const s=[];
+  const add=(v,lab,on,off)=>{if(v===null||v===undefined)return;const ok=v===true||v===100;s.push(`<span class="seal ${ok?'on':'off'}" title="${esc(lab)}: ${ok?on:off}">${ok?'✓':'○'} ${esc(lab)}</span>`)};
+  add(a.atualizacao,'Visual','novo padrão visual aplicado',`${a.atualizacao}% do novo padrão`);
+  add(a.auditada,'Auditada','auditoria final concluída','auditoria pendente');
+  add(a.api,'API','API REST disponível','sem API');
+  return s.length?`<div class="seals">${s.join('')}</div>`:'';
+}
+function envStats(env){
+  const e=D[env].ambientes[env],apps=D[env].apps.map(a=>prep(a,D[env].apps));
+  const cnt=k=>apps.filter(a=>a.sit===k).length;
+  const aud=apps.filter(a=>a.auditada!==null&&a.auditada!==undefined);
+  const api=apps.filter(a=>a.api!==null&&a.api!==undefined);
+  return {e,apps,fin:cnt('fin'),and:cnt('and'),ni:cnt('ni'),
+    aud:{n:aud.filter(a=>a.auditada).length,t:aud.length},api:{n:api.filter(a=>a.api).length,t:api.length}};
+}
+function minis(s){
+  const m=[];
+  if(s.e.atualizacao)m.push(['Padrão visual',`${s.e.atualizacao.percentual}%`,`${s.e.atualizacao.atual} de ${s.e.atualizacao.total} apps`]);
+  const mob=s.apps.filter(a=>a.tipo==='mobile');
+  if(mob.length){const f=mob.filter(a=>a.sit==='fin').length,an=mob.filter(a=>a.sit==='and').length,ni=mob.filter(a=>a.sit==='ni').length;
+    m.push(['Versões mobile',`${f} de ${mob.length}`,[f===mob.length?'todas concluídas':'concluídas',an?`${an} em andamento`:'',ni?`${ni} não ${ni>1?'iniciadas':'iniciada'}`:''].filter(Boolean).join(' · ')]);}
+  if(s.aud.t)m.push(['Auditadas',`${pct(s.aud.n,s.aud.t)}%`,`${s.aud.n} de ${s.aud.t} apps`]);
+  if(s.api.t)m.push(['Com API REST',`${s.api.n}`,`de ${s.api.t} apps aplicáveis`]);
+  return `<div class="minis">${m.map(x=>`<div class="mini"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>`;
+}
+function split(env,e){
+  return `<div class="split"><div><span>Etapas concluídas</span><span class="bar"><i style="--w:${e.implantacao.percentual}%"></i></span><span>${e.implantacao.atual}/${e.implantacao.total}</span></div></div>`;
+}
+function ring(p,lab){return `<div class="ring" style="--v:${p}" role="img" aria-label="${lab} ${p} por cento"><div><b>${p}%</b><small>${lab}</small></div></div>`}
+function statusBar(s){
+  const t=s.apps.length,seg=[['fin',s.fin,'var(--acc)','Finalizadas'],['and',s.and,'var(--cyan)','Em andamento'],['ni',s.ni,'rgba(255,255,255,.18)','Não iniciadas']];
+  return `<div><div class="stack" role="img" aria-label="Situação das apps">${seg.map(x=>x[1]?`<i style="width:${x[1]/t*100}%;background:${x[2]}"></i>`:'').join('')}</div>
+  <div class="legend">${seg.map(x=>`<span><span class="sw" style="background:${x[2]}"></span>${x[3]} <em>${x[1]}</em></span>`).join('')}</div></div>`;
+}
 
-      <div class="env-boards" aria-label="Painéis por ambiente">
-        <aside class="env-board" data-env="hauxtech">
-          <div class="env-board-header" style="--accent: var(--haux);">
-            <h3>Ambiente HauxTech</h3>
-          </div>
-          <div class="env-board-cards">
-            <div class="env-board-card" data-env-metric="implantacao">
-              <b>Implantação</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-            <div class="env-board-card" data-env-metric="atualizacao">
-              <b>Atualização</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-            <div class="env-board-card" data-env-metric="fidelidade">
-              <b>Fidelidade</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-            <div class="env-board-card" data-env-metric="auditado">
-              <b>Auditado</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-          </div>
-        </aside>
-        <aside class="env-board" data-env="oficial">
-          <div class="env-board-header" style="--accent: var(--oficial);">
-            <h3>Ambiente Oficial</h3>
-          </div>
-          <div class="env-board-cards">
-            <div class="env-board-card" data-env-metric="implantacao">
-              <b>Implantação</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-            <div class="env-board-card" data-env-metric="atualizacao">
-              <b>Atualização</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-            <div class="env-board-card" data-env-metric="fidelidade">
-              <b>Fidelidade</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-            <div class="env-board-card" data-env-metric="auditado">
-              <b>Auditado</b>
-              <strong>--</strong>
-              <small>carregando...</small>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
+function overview(){
+  const card=env=>{
+    const s=envStats(env),e=s.e,tc=TIPOS.map(([k,l])=>[l,s.apps.filter(a=>a.tipo===k).length]).filter(x=>x[1]);
+    return `<article class="panel env" style="--acc:${ENV[env].acc}">
+      <div class="env-head">${ring(e.implantacao.percentual,'implantação')}
+        <div><h2>Ambiente ${ENV[env].label}</h2><p>${esc(e.descricao)}</p>${split(env,e)}</div></div>
+      ${minis(s)}
+      ${statusBar(s)}
+      <div class="types">${tc.map(x=>`<span>${x[0]} ${x[1]}</span>`).join('')}</div>
+      <a class="go" href="#${env}">Ver as ${s.apps.length} apps do ${ENV[env].label}</a>
+    </article>`};
+  return `<h1>Dois ambientes, ${D.hauxtech.apps.length+D.oficial.apps.length} aplicações</h1>
+  <p class="lead">O HauxTech está em ${esc(D.hauxtech.ambientes.hauxtech.implantacao.percentual)}% de implantação. O Oficial está em ${esc(D.oficial.ambientes.oficial.implantacao.percentual)}%, com as apps web em produção e os apps mobile em andamento.</p>
+  <div class="envs">${card('hauxtech')}${card('oficial')}</div>`;
+}
 
-    <section id="ambientes">
-      <div class="section-head">
-        <div>
-          <h2>Leitura por ambiente</h2>
-          <p>Comparativo com o indicador principal de implantação e os scores transversais de atualização visual e fidelidade.</p>
-        </div>
-      </div>
+function rowHTML(a){
+  const nm=`<div class="nm" title="${esc(a.sub)}"><b>${esc(a.nome)}</b><small>${esc(a.pai||a.curto)}</small></div>`;
+  if(a.sit==='fin')return `<div class="card">${nm}<span class="st prod">${esc(a.curto||'Em produção')}</span>${seals(a)}</div>`;
+  return `<div class="row ${a.sit==='ni'?'zero':''}">${nm}<div class="prog"><span class="bar"><i style="--w:${a.implantacao}%"></i></span><span>${a.implantacao}%</span></div>${seals(a)||`<span class="st ${a.st}">${esc(a.curto)}</span>`}</div>`;
+}
+function listHTML(env){
+  const st=state[env],q=st.q.trim().toLowerCase();
+  const apps=envStats(env).apps.filter(a=>(st.tipo==='todos'||a.tipo===st.tipo)&&(st.sit==='todas'||a.sit===st.sit)&&(!q||(a.nome+' '+a.slug).toLowerCase().includes(q)));
+  if(!apps.length)return `<p class="empty panel">Nenhuma aplicação com esses filtros.</p>`;
+  return TIPOS.map(([k,l])=>{
+    const g=apps.filter(a=>a.tipo===k);if(!g.length)return '';
+    const and=g.filter(a=>a.sit==='and').sort((x,y)=>y.implantacao-x.implantacao),ni=g.filter(a=>a.sit==='ni'),fin=g.filter(a=>a.sit==='fin');
+    const by=(x,y)=>x.nome.localeCompare(y.nome,'pt-BR');ni.sort(by);fin.sort(by);
+    const part=(t,arr,wrap)=>arr.length?`<div class="sub-h">${t} · ${arr.length}</div><div class="${wrap}">${arr.map(rowHTML).join('')}</div>`:'';
+    return `<section class="group"><div class="group-h"><h2>${l}</h2><small>${g.length} ${g.length>1?'apps':'app'}</small></div>
+      ${part('Em andamento',and,'rows')}${part('Não iniciadas',ni,'rows')}${part('Finalizadas',fin,'grid')}</section>`;
+  }).join('');
+}
+function envPage(env){
+  const s=envStats(env),e=s.e,st=state[env];
+  const ins=(D[env].insights||[]).map(i=>`<div class="ins"><b>${esc(String(i.titulo).replace(/^[^:]+:\s*/,'').replace(/^./,c=>c.toUpperCase()))}</b><p>${esc(i.texto)}</p></div>`).join('');
+  const tc=TIPOS.filter(([k])=>s.apps.some(a=>a.tipo===k));
+  return `<div class="panel hero" style="--acc:${ENV[env].acc}">${ring(e.implantacao.percentual,'implantação')}
+    <div><h1>Ambiente ${ENV[env].label}</h1><p class="lead" style="margin:0">${esc(e.descricao)}</p>${split(env,e)}${minis(s)}</div></div>
+  ${ins?`<div class="insights" style="--acc:${ENV[env].acc}">${ins}</div>`:''}
+  <div class="bar-tools" style="--acc:${ENV[env].acc}">
+    <div class="pills" role="group" aria-label="Tipo de aplicação">
+      <button class="pill" data-tipo="todos" aria-pressed="${st.tipo==='todos'}">Todos<em>${s.apps.length}</em></button>
+      ${tc.map(([k,l])=>`<button class="pill" data-tipo="${k}" aria-pressed="${st.tipo===k}">${l}<em>${s.apps.filter(a=>a.tipo===k).length}</em></button>`).join('')}
+    </div>
+    <div class="flt">
+      <select id="sit" aria-label="Situação">${[['todas','Todas as situações'],['and',`Em andamento (${s.and})`],['ni',`Não iniciadas (${s.ni})`],['fin',`Finalizadas (${s.fin})`]].map(o=>`<option value="${o[0]}"${st.sit===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>
+      <input type="search" id="q" placeholder="Buscar aplicação" aria-label="Buscar aplicação" value="${esc(st.q)}">
+    </div>
+  </div>
+  <div id="list" style="--acc:${ENV[env].acc}">${listHTML(env)}</div>
+  ${(D[env].notas||[]).length?`<div class="notes"><b>Notas</b><ul>${D[env].notas.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:''}`;
+}
 
-      <div class="environment-grid">
-        <article class="env-panel">
-          <div class="env-header">
-            <div class="dial" style="--value: 0; --accent: var(--haux);" aria-label="HauxTech implantação carregando">
-              <div><span>--</span><small>Implantação</small></div>
-            </div>
-            <div class="env-title">
-              <h3>Ambiente HauxTech</h3>
-              <p>Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento. Fidelidade ao legado não se aplica.</p>
-            </div>
-          </div>
-          <div class="kpis">
-            <div class="kpi"><small>Implantação</small><strong>--</strong><span>--</span></div>
-            <div class="kpi"><small>Atualização</small><strong>--</strong><span>--</span></div>
-            <div class="kpi"><small>Fidelidade</small><strong>N/A</strong><span>Sem legado equivalente</span></div>
-            <div class="kpi"><small>Auditado</small><strong>N/A</strong><span>Sem legado equivalente</span></div>
-          </div>
-        </article>
+const view=document.getElementById('view');
+function route(){
+  const p=['hauxtech','oficial'].includes(location.hash.slice(1))?location.hash.slice(1):'visao-geral';
+  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  view.innerHTML=p==='visao-geral'?overview():envPage(p);
+  view.dataset.env=p;window.scrollTo(0,0);
+}
+view.addEventListener('click',ev=>{
+  const b=ev.target.closest('.pill');if(!b)return;const env=view.dataset.env;
+  state[env].tipo=b.dataset.tipo;
+  view.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('list').innerHTML=listHTML(env);
+});
+view.addEventListener('input',ev=>{
+  const env=view.dataset.env;if(!state[env])return;
+  if(ev.target.id==='sit')state[env].sit=ev.target.value;
+  if(ev.target.id==='q')state[env].q=ev.target.value;
+  document.getElementById('list').innerHTML=listHTML(env);
+});
+window.addEventListener('hashchange',route);
 
-        <article class="env-panel">
-          <div class="env-header">
-            <div class="dial" style="--value: 0; --accent: var(--oficial);" aria-label="Oficial implantação consolidada carregando">
-              <div><span>--</span><small>Consolidado</small></div>
-            </div>
-            <div class="env-title">
-              <h3>Ambiente Oficial</h3>
-              <p>Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.</p>
-            </div>
-          </div>
-          <div class="kpis">
-            <div class="kpi"><small>Implantação</small><strong>--</strong><span>--</span></div>
-            <div class="kpi"><small>Atualização</small><strong>--</strong><span>--</span></div>
-            <div class="kpi"><small>Fidelidade</small><strong>--</strong><span>--</span></div>
-            <div class="kpi"><small>Auditado</small><strong>--</strong><span>--</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="aplicacoes">
-      <div class="section-head">
-        <div>
-          <h2>Aplicações monitoradas</h2>
-          <p>Use os filtros para alternar entre ambientes. Valores N/A indicam projeto sem UI web, app ainda não criada ou métrica não aplicável ao tipo de projeto.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filtros da tabela">
-          <button class="filter-btn" type="button" data-filter="auditadas">Auditadas</button>
-          <button class="filter-btn is-active" type="button" data-filter="todos">Todos</button>
-          <button class="filter-btn" type="button" data-filter="hauxtech">HauxTech</button>
-          <button class="filter-btn" type="button" data-filter="oficial">Oficial</button>
-          <button class="filter-btn" type="button" data-filter="pendencia">Pendências</button>
-        </div>
-      </div>
-
-      <div class="table-card">
-        <div class="table-wrap">
-          <table aria-describedby="apps-desc">
-            <caption id="apps-desc" style="position:absolute;left:-9999px;">Tabela de aplicações por ambiente com percentuais de implantação, atualização e fidelidade.</caption>
-            <thead>
-              <tr>
-                <th>Aplicação</th>
-                <th>Ambiente</th>
-                <th>Implantação</th>
-                <th>Atualização</th>
-                <th>Fidelidade</th>
-                <th>Auditoria</th>
-                <th>API</th>
-                <th>Status / Leitura</th>
-              </tr>
-            </thead>
-            <tbody id="apps-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer" id="gargalos">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <img src="assets/logo-hauxtech.png" alt="" aria-hidden="true">
-          <span>© 2026 <strong>HauxTech</strong>. Todos os direitos reservados.</span>
-        </div>
-        <div class="footer-meta">
-          <span>Tecnologia com Espírito</span>
-          <span class="footer-dot" aria-hidden="true">·</span>
-          <span>Goiânia, Brasil</span>
-        </div>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    let scoreData = null;
-    let apps = [];
-    let activeFilter = 'todos';
-
-    const tbody = document.getElementById('apps-body');
-    const accentByGroup = { hauxtech: 'var(--haux)', oficial: 'var(--oficial)' };
-
-    function asPct(value) {
-      return value === null || value === undefined ? 'N/A' : `${value}%`;
-    }
-
-    function scoreLabel(score, fallback = 'N/A') {
-      if (!score) return fallback;
-      return `${score.percentual}%`;
-    }
-
-    function scoreDetail(score, fallback = '') {
-      if (!score || score.atual === null || score.atual === undefined || score.total === null || score.total === undefined) {
-        return fallback;
-      }
-      return `${score.atual} / ${score.total} ${score.unidade || ''}`.trim();
-    }
-
-    function setText(selector, value) {
-      const element = document.querySelector(selector);
-      if (element) element.textContent = value;
-    }
-
-    function setEnvCard(env, metric, score, detail) {
-      const board = document.querySelector(`.env-board[data-env="${env}"]`);
-      if (!board) return;
-      const card = board.querySelector(`.env-board-card[data-env-metric="${metric}"]`);
-      if (!card) return;
-      const valueEl = card.querySelector('strong');
-      const detailEl = card.querySelector('small');
-      if (valueEl) valueEl.textContent = scoreLabel(score);
-      if (detailEl) detailEl.textContent = scoreDetail(score, detail);
-    }
-
-    function setEnvAuditado(env) {
-      const board = document.querySelector(`.env-board[data-env="${env}"]`);
-      if (!board) return;
-      const card = board.querySelector(`.env-board-card[data-env-metric="auditado"]`);
-      if (!card) return;
-      const valueEl = card.querySelector('strong');
-      const detailEl = card.querySelector('small');
-      const auditable = apps.filter(a => a.ambiente === env && a.auditada !== null);
-      const audited = apps.filter(a => a.ambiente === env && a.auditada === true);
-      if (auditable.length === 0) {
-        if (valueEl) valueEl.textContent = 'N/A';
-        if (detailEl) detailEl.textContent = 'Sem legado equivalente';
-      } else {
-        const pct = Math.round(audited.length / auditable.length * 100);
-        if (valueEl) valueEl.textContent = `${pct}%`;
-        if (detailEl) detailEl.textContent = `${audited.length} / ${auditable.length} apps auditáveis`;
-      }
-    }
-
-    function setKpiAuditado(panel, env) {
-      const kpi = panel.querySelectorAll('.kpi')[3];
-      if (!kpi) return;
-      const titleEl = kpi.querySelector('small');
-      const valueEl = kpi.querySelector('strong');
-      const detailEl = kpi.querySelector('span');
-      const auditable = apps.filter(a => a.ambiente === env && a.auditada !== null);
-      const audited = apps.filter(a => a.ambiente === env && a.auditada === true);
-      if (titleEl) titleEl.textContent = 'Auditado';
-      if (auditable.length === 0) {
-        if (valueEl) valueEl.textContent = 'N/A';
-        if (detailEl) detailEl.textContent = 'Sem legado equivalente';
-      } else {
-        const pct = Math.round(audited.length / auditable.length * 100);
-        if (valueEl) valueEl.textContent = `${pct}%`;
-        if (detailEl) detailEl.textContent = `${audited.length} / ${auditable.length} apps auditáveis`;
-      }
-    }
-
-    function setDial(panel, score, label) {
-      const dial = panel.querySelector('.dial');
-      if (!dial) return;
-      const percent = score ? score.percentual : 0;
-      dial.style.setProperty('--value', percent);
-      const valueEl = dial.querySelector('span');
-      const labelEl = dial.querySelector('small');
-      if (valueEl) valueEl.textContent = asPct(percent);
-      if (labelEl) labelEl.textContent = label;
-      dial.setAttribute('aria-label', `${label} ${percent} por cento`);
-    }
-
-    function setKpi(panel, index, title, score, fallbackDetail) {
-      const kpi = panel.querySelectorAll('.kpi')[index];
-      if (!kpi) return;
-      const titleEl = kpi.querySelector('small');
-      const valueEl = kpi.querySelector('strong');
-      const detailEl = kpi.querySelector('span');
-      if (titleEl) titleEl.textContent = title;
-      if (valueEl) valueEl.textContent = score ? scoreLabel(score) : 'N/A';
-      if (detailEl) detailEl.textContent = score ? scoreDetail(score, fallbackDetail) : fallbackDetail;
-    }
-
-    function badgeClass(value) {
-      if (value === null || value === undefined) return 'na';
-      if (value === 0) return 'zero';
-      if (value < 60) return 'warn';
-      return 'ok';
-    }
-
-    function pctText(value) {
-      return value === null || value === undefined ? 'N/A' : `${value}%`;
-    }
-
-    function appendBadge(parent, text, className) {
-      const badge = document.createElement('span');
-      badge.className = `badge ${className}`;
-      badge.textContent = text;
-      parent.appendChild(badge);
-    }
-
-    function appendProgress(parent, value, group) {
-      if (value === null || value === undefined) {
-        appendBadge(parent, 'N/A', 'na');
-        return;
-      }
-
-      const wrapper = document.createElement('div');
-      wrapper.className = 'progress-cell';
-
-      const meta = document.createElement('div');
-      meta.className = 'progress-meta';
-      const percent = document.createElement('span');
-      percent.textContent = `${value}%`;
-      const label = document.createElement('span');
-      label.textContent = value === 100 ? 'concluído' : value === 0 ? 'não iniciado' : 'em avanço';
-      meta.append(percent, label);
-
-      const bar = document.createElement('div');
-      bar.className = 'bar';
-      bar.style.setProperty('--value', `${value}%`);
-      bar.style.setProperty('--accent', accentByGroup[group] || 'var(--cyan)');
-      bar.appendChild(document.createElement('span'));
-
-      wrapper.append(meta, bar);
-      parent.appendChild(wrapper);
-    }
-
-    function renderRows(filter = activeFilter) {
-      activeFilter = filter;
-      tbody.replaceChildren();
-      apps.forEach(app => {
-        const group = app.ambiente || app.grupo;
-        const hasPending = app.implantacao === 0 || app.atualizacao === 0 || app.fidelidade === 0;
-        const isAuditada = app.auditada === true;
-        const hidden = filter !== 'todos' && filter !== group && !(filter === 'pendencia' && hasPending) && !(filter === 'auditadas' && isAuditada);
-
-        const row = document.createElement('tr');
-        row.dataset.group = group;
-        row.dataset.pending = hasPending ? 'sim' : 'nao';
-        if (hidden) row.classList.add('is-hidden');
-
-        const nameCell = document.createElement('td');
-        const name = document.createElement('span');
-        name.className = 'app-name';
-        name.textContent = app.nome;
-        const subtitle = document.createElement('span');
-        subtitle.className = 'app-sub';
-        subtitle.textContent = app.subtitulo || app.categoria || app.status || '';
-        nameCell.append(name, subtitle);
-
-        const groupCell = document.createElement('td');
-        appendBadge(groupCell, group === 'hauxtech' ? 'HauxTech' : 'Oficial', group === 'hauxtech' ? 'haux' : 'oficial');
-
-        const implantacaoCell = document.createElement('td');
-        appendProgress(implantacaoCell, app.implantacao, group);
-
-        const atualizacaoCell = document.createElement('td');
-        appendBadge(atualizacaoCell, pctText(app.atualizacao), badgeClass(app.atualizacao));
-
-        const fidelidadeCell = document.createElement('td');
-        appendBadge(fidelidadeCell, pctText(app.fidelidade), badgeClass(app.fidelidade));
-
-        const auditoriaCell = document.createElement('td');
-        if (app.auditada === true) {
-          appendBadge(auditoriaCell, '✅ Auditada', 'ok');
-        } else if (app.auditada === false) {
-          appendBadge(auditoriaCell, '⬜ Não auditada', 'warn');
-        } else {
-          appendBadge(auditoriaCell, 'N/A', 'na');
-        }
-
-        const apiCell = document.createElement('td');
-        if (app.api === true) {
-          appendBadge(apiCell, '✅ Sim', 'ok');
-        } else if (app.api === false) {
-          appendBadge(apiCell, '⬜ Não', 'warn');
-        } else {
-          appendBadge(apiCell, 'N/A', 'na');
-        }
-
-        const leituraCell = document.createElement('td');
-        leituraCell.textContent = app.leitura || app.status || 'Em acompanhamento.';
-
-        row.append(nameCell, groupCell, implantacaoCell, atualizacaoCell, fidelidadeCell, auditoriaCell, apiCell, leituraCell);
-        tbody.appendChild(row);
-      });
-    }
-
-    function applyData(data) {
-      scoreData = data;
-      apps = Array.isArray(data.apps) ? data.apps : [];
-
-      const haux = data.ambientes?.hauxtech || {};
-      const oficial = data.ambientes?.oficial || {};
-      const updated = data.updated_at ? new Date(data.updated_at).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) : 'data não informada';
-
-      setEnvCard('hauxtech', 'implantacao', haux.implantacao, 'etapas mapeadas');
-      setEnvCard('hauxtech', 'atualizacao', haux.atualizacao, 'apps aplicáveis');
-      setEnvCard('hauxtech', 'fidelidade', haux.fidelidade, 'Sem legado equivalente');
-      setEnvAuditado('hauxtech');
-
-      setEnvCard('oficial', 'implantacao', oficial.implantacao, 'apps + ferramentas');
-      setEnvCard('oficial', 'atualizacao', oficial.atualizacao, 'apps aplicáveis');
-      setEnvCard('oficial', 'fidelidade', oficial.fidelidade, 'apps auditáveis');
-      setEnvAuditado('oficial');
-
-      const panels = document.querySelectorAll('.env-panel');
-      if (panels[0]) {
-        setDial(panels[0], haux.implantacao, 'Implantação');
-        const desc = panels[0].querySelector('.env-title p');
-        if (desc && haux.descricao) desc.textContent = haux.descricao;
-        setKpi(panels[0], 0, 'Implantação', haux.implantacao, 'etapas');
-        setKpi(panels[0], 1, 'Atualização', haux.atualizacao, 'apps aplicáveis');
-        setKpi(panels[0], 2, 'Fidelidade', haux.fidelidade, 'Sem legado equivalente');
-        setKpiAuditado(panels[0], 'hauxtech');
-      }
-      if (panels[1]) {
-        setDial(panels[1], oficial.implantacao, 'Consolidado');
-        const desc = panels[1].querySelector('.env-title p');
-        if (desc && oficial.descricao) desc.textContent = oficial.descricao;
-        setKpi(panels[1], 0, 'Implantação', oficial.implantacao, 'apps + ferramentas');
-        setKpi(panels[1], 1, 'Atualização', oficial.atualizacao, 'apps aplicáveis');
-        setKpi(panels[1], 2, 'Fidelidade', oficial.fidelidade, 'apps auditáveis');
-        setKpiAuditado(panels[1], 'oficial');
-      }
-
-      const insights = Array.isArray(data.insights) ? data.insights : [];
-      document.querySelectorAll('.insight').forEach((card, index) => {
-        if (!insights[index]) return;
-        const title = card.querySelector('strong');
-        const text = card.querySelector('p');
-        if (title) title.textContent = insights[index].titulo;
-        if (text) text.textContent = insights[index].texto;
-      });
-
-      const footnote = document.querySelector('.footnote');
-      if (footnote && Array.isArray(data.notas)) footnote.textContent = data.notas.join(' ');
-
-      renderRows(activeFilter);
-    }
-
-    async function loadScoreData() {
-      try {
-        const response = await fetch('./score-data.json', { cache: 'no-store' });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        applyData(data);
-      } catch (error) {
-        console.error('Falha ao carregar score-data.json', error);
-        apps = [];
-        renderRows();
-      }
-    }
-
-    document.querySelectorAll('.filter-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('is-active'));
-        button.classList.add('is-active');
-        renderRows(button.dataset.filter);
-      });
-    });
-
-    loadScoreData();
-  </script>
+fetch('./score-data.json',{cache:'no-store'})
+ .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(data=>{
+   const apps=Array.isArray(data.apps)?data.apps:[];
+   D={};
+   for(const env of ['hauxtech','oficial']){
+     const amb=(data.ambientes||{})[env]||{};
+     const prefixo=ENV[env].label+':';
+     D[env]={ambientes:{[env]:amb},apps:apps.filter(a=>(a.ambiente||a.grupo)===env),
+       insights:amb.insights||(data.insights||[]).filter(i=>String(i.titulo).startsWith(prefixo)),
+       notas:amb.notas||[]};
+   }
+   document.getElementById('upd').textContent=data.updated_at?'Atualizado em '+new Date(data.updated_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}):'';
+   route();
+ })
+ .catch(err=>{console.error('Falha ao carregar score-data.json',err);view.innerHTML=`<p class="empty panel">Não foi possível carregar os dados (${esc(err.message)}).</p>`});
+}
+</script>
 </body>
 </html>
