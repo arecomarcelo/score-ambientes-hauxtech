@@ -1,46 +1,22 @@
 {
-  "schema_version": "1.0.0",
-  "updated_at": "2026-12-04T15:19:24-03:00",
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-04T20:27:08-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "oficial": {
       "label": "Oficial",
-      "descricao": "Aplicações do ecossistema Oficial, incluindo extrações do legado SGA, ferramentas auxiliares e auditoria de fidelidade funcional.",
+      "descricao": "Aplicações do ecossistema Oficial: apps web em produção, ferramentas auxiliares e apps mobile.",
       "implantacao": {
         "percentual": 47,
-        "atual": 373,
-        "total": 792,
+        "atual": 377,
+        "total": 802,
         "unidade": "apps + ferramentas"
-      },
-      "implantacao_sga": {
-        "percentual": 100,
-        "atual": 88,
-        "total": 88,
-        "unidade": "itens"
-      },
-      "implantacao_ferramentas": {
-        "percentual": 40,
-        "atual": 285,
-        "total": 704,
-        "unidade": "etapas"
-      },
-      "implantacao_com_guarda_chuva": {
-        "percentual": 48,
-        "atual": 388,
-        "total": 807,
-        "unidade": "apps + ferramentas + guarda-chuva"
       },
       "atualizacao": {
         "percentual": 100,
         "atual": 15,
         "total": 15,
         "unidade": "apps/entidades aplicáveis"
-      },
-      "fidelidade": {
-        "percentual": 100,
-        "atual": 0,
-        "total": 0,
-        "unidade": "apps aplicáveis restantes"
       }
     }
   },
@@ -48,100 +24,107 @@
     {
       "nome": "Estoque",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 11,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Estoque"
     },
     {
       "nome": "Comex",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 12,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Comex"
     },
     {
       "nome": "Administração",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 13,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Administração"
     },
     {
       "nome": "Financeiro",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 14,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Financeiro"
     },
     {
       "nome": "Inventário",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 15,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Inventário"
     },
     {
       "nome": "RH",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 16,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "RH"
     },
     {
       "nome": "Cadastros",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 17,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Cadastros"
     },
     {
       "nome": "rpa",
@@ -150,12 +133,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": null,
       "status": "Em Produção",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 20,
-      "api": null
+      "api": null,
+      "tipo": "servico",
+      "nome_exibicao": "RPA"
     },
     {
       "nome": "oficial-ai",
@@ -164,12 +148,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 21,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Oficial AI"
     },
     {
       "nome": "gestor-imagem",
@@ -178,12 +163,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 22,
-      "api": null
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "Gestor de Imagem"
     },
     {
       "nome": "chamados",
@@ -192,12 +178,13 @@
       "subtitulo": "Implementado em todas as apps consumidoras",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": null,
       "status": "Implementado em todas as apps consumidoras",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 23,
-      "api": null
+      "api": null,
+      "tipo": "servico",
+      "nome_exibicao": "Chamados"
     },
     {
       "nome": "dashboard",
@@ -206,26 +193,28 @@
       "subtitulo": "Em Produção (dashboard.oficialsport.com.br)",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção (dashboard.oficialsport.com.br)",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 24,
-      "api": null
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "Dashboard"
     },
     {
       "nome": "multi-aplicacao",
       "ambiente": "oficial",
       "categoria": "Projeto Guarda-Chuva",
-      "subtitulo": "Finalizado — núcleo de extração SGA concluído (17/08/2026)",
+      "subtitulo": "Finalizado",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": null,
-      "status": "Finalizado — núcleo de extração SGA concluído (17/08/2026)",
+      "status": "Finalizado",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 25,
-      "api": null
+      "api": null,
+      "tipo": "estrutura",
+      "nome_exibicao": "Multi-Aplicação"
     },
     {
       "nome": "administracao-mobile",
@@ -234,12 +223,13 @@
       "subtitulo": "Em Desenvolvimento",
       "implantacao": 23,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Em Desenvolvimento",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "Administração Mobile"
     },
     {
       "nome": "comex-mobile",
@@ -248,12 +238,13 @@
       "subtitulo": "Não Iniciada",
       "implantacao": 0,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Não Iniciada",
       "leitura": "Ainda não iniciada.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "Comex Mobile"
     },
     {
       "nome": "ERP",
@@ -262,12 +253,13 @@
       "subtitulo": "Planejamento — G0/G1 concluídos; código ainda não iniciado",
       "implantacao": 0,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Planejamento — G0/G1 concluídos; código ainda não iniciado",
       "leitura": "Ainda não iniciada.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "Oficial ERP"
     },
     {
       "nome": "estoque-mobile",
@@ -276,12 +268,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "Estoque Mobile"
     },
     {
       "nome": "etiquetas-expedicao",
@@ -290,12 +283,13 @@
       "subtitulo": "Em Desenvolvimento",
       "implantacao": 85,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Em Desenvolvimento",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "Etiquetas de Expedição"
     },
     {
       "nome": "inventario-mobile",
@@ -304,12 +298,13 @@
       "subtitulo": "Não Iniciada",
       "implantacao": 0,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Não Iniciada",
       "leitura": "Ainda não iniciada.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "Inventário Mobile"
     },
     {
       "nome": "monitor-oficial",
@@ -318,12 +313,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "Monitor Oficial"
     },
     {
       "nome": "monitor-oficial-mobile",
@@ -332,12 +328,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "Monitor Oficial Mobile"
     },
     {
       "nome": "oficial-ai-mobile",
@@ -346,12 +343,13 @@
       "subtitulo": "Não Iniciada",
       "implantacao": 0,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Não Iniciada",
       "leitura": "Ainda não iniciada.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "Oficial AI Mobile"
     },
     {
       "nome": "relatorios",
@@ -360,12 +358,13 @@
       "subtitulo": "Em Produção — automação diária entregue no Slack desde 30/09/2026",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": null,
       "status": "Em Produção — automação diária entregue no Slack desde 30/09/2026",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "servico",
+      "nome_exibicao": "Relatórios"
     },
     {
       "nome": "rh-mobile",
@@ -374,26 +373,28 @@
       "subtitulo": "Não Iniciada",
       "implantacao": 0,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Não Iniciada",
       "leitura": "Ainda não iniciada.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "RH Mobile"
     },
     {
       "nome": "Vendas",
       "ambiente": "oficial",
-      "categoria": "Extração SGA Finalizada",
+      "categoria": "Aplicação Finalizada",
       "subtitulo": "Em Produção · Auditada ✅",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": 100,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Auditada e sem pendência crítica aberta.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "Vendas"
     },
     {
       "nome": "vendas-mobile",
@@ -402,29 +403,28 @@
       "subtitulo": "Não Iniciada",
       "implantacao": 0,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Não Iniciada",
       "leitura": "Ainda não iniciada.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "Vendas Mobile"
     }
   ],
   "insights": [
     {
-      "titulo": "Oficial: núcleo SGA 100% implantado e auditado.",
-      "texto": "As 8 apps de extração estão em produção, com auditoria de fidelidade ao legado concluída e sem pendência crítica aberta."
+      "titulo": "Oficial: apps web em produção e auditadas.",
+      "texto": "12 das 12 apps web finalizadas passaram pela auditoria final, sem pendência crítica aberta."
     },
     {
-      "titulo": "Oficial: legado SGA desativado.",
-      "texto": "O SGA monolítico foi desligado em 16/11/2026; as apps e os RPAs operam somente sobre a nova estrutura."
+      "titulo": "Oficial: a próxima frente são os apps mobile.",
+      "texto": "2 de 8 apps mobile concluídos e 1 em andamento; os demais seguem os planejamentos aprovados."
     }
   ],
   "notas": [
-    "O projeto guarda-chuva multi-aplicacao é exibido separadamente e também compõe o cálculo opcional com guarda-chuva.",
-    "Valores N/A indicam métrica não aplicável ao tipo do projeto ou app ainda não criada.",
-    "Automação (rpa) e multi-ai (extração SGA) foram consolidadas em 14/07/2026 nas ferramentas auxiliares (rpa/monitor-rpa e oficial-ai) — itens históricos do checklist SGA, sem entrada própria no dashboard.",
-    "chamados é um módulo transversal hospedado nas apps do ambiente (sem vhost próprio)."
+    "Multi-Aplicação é o projeto guarda-chuva com a estrutura comum das apps do ambiente.",
+    "Chamados é um módulo transversal hospedado nas apps do ambiente (sem endereço próprio)."
   ],
   "ambiente": "oficial"
 }
