@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.0.0",
-  "updated_at": "2026-12-04T20:27:08-03:00",
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-04T20:27:16-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
       "label": "HauxTech",
-      "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento. Fidelidade ao legado não se aplica.",
+      "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
         "percentual": 95,
         "atual": 662,
@@ -18,16 +18,13 @@
         "total": 8,
         "unidade": "apps aplicáveis"
       },
-      "fidelidade": null,
       "insights": [
         {
-          "titulo": "HauxTech: atualização visual é o menor score.",
-          "texto": "A implantação consolidada avança, mas a adoção do novo padrão visual ainda é o principal gargalo do ambiente."
+          "titulo": "HauxTech: todas as apps no novo padrão visual.",
+          "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 95%."
         }
       ],
-      "notas": [
-        "Valores N/A indicam métrica não aplicável ao tipo do projeto ou app ainda não criada."
-      ]
+      "notas": []
     },
     "oficial": {
       "label": "Oficial",
@@ -68,12 +65,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Métrica visual/fidelidade não aplicável ao tipo de projeto.",
       "ordem": 2,
-      "api": null
+      "api": null,
+      "tipo": "servico",
+      "nome_exibicao": "Monitor VPS"
     },
     {
       "nome": "CoreFlow Docs",
@@ -82,12 +80,13 @@
       "subtitulo": "Em Produção (portal Docs; Fase 3 concluída; movida da Tabela Geral em 19/11/2026)",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (portal Docs; Fase 3 concluída; movida da Tabela Geral em 19/11/2026)",
       "leitura": "Métrica visual/fidelidade não aplicável ao tipo de projeto.",
       "ordem": 3,
-      "api": null
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Docs"
     },
     {
       "nome": "CoreFlow ERP",
@@ -96,12 +95,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 6,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow ERP"
     },
     {
       "nome": "CoreFlow CRM",
@@ -110,12 +110,13 @@
       "subtitulo": "Em Produção (MVP finalizado em 10/09/2026, tag v1.0.0; pós-MVP no Plano de Implementação 02 sem reabrir o %: Dashboard Dinâmico concluído em 09/10/2026, 26/26",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (MVP finalizado em 10/09/2026, tag v1.0.0; pós-MVP no Plano de Implementação 02 sem reabrir o %: Dashboard Dinâmico concluído em 09/10/2026, 26/26",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 7,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow CRM"
     },
     {
       "nome": "CoreFlow Stock",
@@ -124,12 +125,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Migrada para o novo padrão visual hauxtech.",
       "ordem": 8,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Stock"
     },
     {
       "nome": "CoreFlow Planner AI",
@@ -138,12 +140,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Origem/piloto do novo padrão visual.",
       "ordem": 9,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Planner AI"
     },
     {
       "nome": "portal_hauxtech",
@@ -152,12 +155,13 @@
       "subtitulo": "Em Produção (landpage)",
       "implantacao": null,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (landpage)",
       "leitura": "Sem métrica de implantação no consolidado principal.",
       "ordem": 10,
-      "api": null
+      "api": null,
+      "tipo": "estrutura",
+      "nome_exibicao": "Portal HauxTech"
     },
     {
       "nome": "CoreFlow Assets",
@@ -166,12 +170,13 @@
       "subtitulo": "Em Produção (MVP; API pública pós-MVP)",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (MVP; API pública pós-MVP)",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Assets"
     },
     {
       "nome": "CoreFlow Charge",
@@ -180,12 +185,13 @@
       "subtitulo": "Em Produção (MVP finalizado em 29/09/2026, tag v1.0.0; API pública pós-MVP)",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (MVP finalizado em 29/09/2026, tag v1.0.0; API pública pós-MVP)",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Charge"
     },
     {
       "nome": "CoreFlow Finance",
@@ -194,12 +200,13 @@
       "subtitulo": "Em Produção (MVP finalizado em 01/10/2026, tag v1.0.0; pós-MVP no Plano de Implementação 02 sem reabrir o %: API pública entregue; BI na app",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (MVP finalizado em 01/10/2026, tag v1.0.0; pós-MVP no Plano de Implementação 02 sem reabrir o %: API pública entregue; BI na app",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Finance"
     },
     {
       "nome": "CoreFlow Infra",
@@ -208,12 +215,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Infra"
     },
     {
       "nome": "CoreFlow Infra Mobile",
@@ -222,12 +230,13 @@
       "subtitulo": "Em Produção (app Android em Kotlin Multiplatform, cliente do CoreFlow Infra; MVP finalizado em 29/11/2026, release v1.0.0 assinado no GitHub Release; movida da Tabela Geral em 29/11/2026)",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (app Android em Kotlin Multiplatform, cliente do CoreFlow Infra; MVP finalizado em 29/11/2026, release v1.0.0 assinado no GitHub Release; movida da Tabela Geral em 29/11/2026)",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "CoreFlow Infra Mobile"
     },
     {
       "nome": "CoreFlow People",
@@ -236,12 +245,13 @@
       "subtitulo": "Em Produção (Etapa 13 — Carreira concluída em 24/09/2026)",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (Etapa 13 — Carreira concluída em 24/09/2026)",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow People"
     },
     {
       "nome": "CoreFlow Planner Mobile",
@@ -250,12 +260,13 @@
       "subtitulo": "Em Produção (app Android em Kotlin Multiplatform; MVP finalizado em 24/11/2026, release v1.0.0 assinado no GitHub Release; movida da Tabela Geral em 24/11/2026)",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (app Android em Kotlin Multiplatform; MVP finalizado em 24/11/2026, release v1.0.0 assinado no GitHub Release; movida da Tabela Geral em 24/11/2026)",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "mobile",
+      "nome_exibicao": "CoreFlow Planner Mobile"
     },
     {
       "nome": "CoreFlow Time",
@@ -264,12 +275,13 @@
       "subtitulo": "Em Produção",
       "implantacao": 100,
       "atualizacao": 100,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Time"
     },
     {
       "nome": "CoreFlow Trade",
@@ -278,12 +290,13 @@
       "subtitulo": "Em Produção (MVP — tag v1.0.0; API REST pós-MVP)",
       "implantacao": 100,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": true,
       "status": "Em Produção (MVP — tag v1.0.0; API REST pós-MVP)",
       "leitura": "Concluída no consolidado atual.",
       "ordem": 999,
-      "api": true
+      "api": true,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Trade"
     },
     {
       "nome": "StreamKeeper Desktop",
@@ -292,12 +305,13 @@
       "subtitulo": "Em Desenvolvimento (SP00 concluída, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
       "implantacao": 18,
       "atualizacao": null,
-      "fidelidade": null,
       "auditada": null,
       "status": "Em Desenvolvimento (SP00 concluída, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
-      "api": null
+      "api": null,
+      "tipo": "desktop",
+      "nome_exibicao": "StreamKeeper Desktop"
     },
     {
       "nome": "Estoque",
@@ -692,8 +706,8 @@
   ],
   "insights": [
     {
-      "titulo": "HauxTech: atualização visual é o menor score.",
-      "texto": "A implantação consolidada avança, mas a adoção do novo padrão visual ainda é o principal gargalo do ambiente."
+      "titulo": "HauxTech: todas as apps no novo padrão visual.",
+      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 95%."
     },
     {
       "titulo": "Oficial: apps web em produção e auditadas.",
@@ -706,7 +720,6 @@
   ],
   "notas": [
     "Multi-Aplicação é o projeto guarda-chuva com a estrutura comum das apps do ambiente.",
-    "Chamados é um módulo transversal hospedado nas apps do ambiente (sem endereço próprio).",
-    "Valores N/A indicam métrica não aplicável ao tipo do projeto ou app ainda não criada."
+    "Chamados é um módulo transversal hospedado nas apps do ambiente (sem endereço próprio)."
   ]
 }
