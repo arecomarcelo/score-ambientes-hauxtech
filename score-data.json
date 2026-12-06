@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-05T18:34:03-03:00",
+  "updated_at": "2026-12-05T22:28:22-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
       "label": "HauxTech",
       "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
-        "percentual": 97,
-        "atual": 675,
+        "percentual": 98,
+        "atual": 687,
         "total": 698,
         "unidade": "etapas"
       },
@@ -21,7 +21,7 @@
       "insights": [
         {
           "titulo": "HauxTech: todas as apps no novo padrão visual.",
-          "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 97%."
+          "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 98%."
         }
       ],
       "notas": []
@@ -302,11 +302,11 @@
       "nome": "StreamKeeper Desktop",
       "ambiente": "hauxtech",
       "categoria": "Aplicação",
-      "subtitulo": "Em Desenvolvimento (SP00 a SP02 concluídas, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
-      "implantacao": 48,
+      "subtitulo": "Em Desenvolvimento (SP00 a SP04 concluídas, SP05 em validação, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
+      "implantacao": 75,
       "atualizacao": null,
       "auditada": null,
-      "status": "Em Desenvolvimento (SP00 a SP02 concluídas, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
+      "status": "Em Desenvolvimento (SP00 a SP04 concluídas, SP05 em validação, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null,
@@ -707,7 +707,7 @@
   "insights": [
     {
       "titulo": "HauxTech: todas as apps no novo padrão visual.",
-      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 97%."
+      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 98%."
     },
     {
       "titulo": "Oficial: apps web em produção e auditadas.",
