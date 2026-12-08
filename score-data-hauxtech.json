@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-08T15:42:50-03:00",
+  "updated_at": "2026-12-08T16:51:41-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -8,7 +8,7 @@
       "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
         "percentual": 94,
-        "atual": 694,
+        "atual": 695,
         "total": 742,
         "unidade": "etapas"
       },
@@ -250,11 +250,11 @@
       "nome": "CoreFlow Supply",
       "ambiente": "hauxtech",
       "categoria": "Aplicação",
-      "subtitulo": "Em Desenvolvimento (US01.001, US01.003 e US01.004 aceitas; US01.002 em validação local; Discovery e gates F-01/F-02/F-04 pendentes)",
-      "implantacao": 12,
+      "subtitulo": "Em Desenvolvimento (US01.001–US01.004 aceitas; US01.002 validada pelo responsável após hx-configurar-app; primeiro deploy, Discovery e gates F-01/F-02/F-04 pendentes)",
+      "implantacao": 15,
       "atualizacao": null,
       "auditada": null,
-      "status": "Em Desenvolvimento (US01.001, US01.003 e US01.004 aceitas; US01.002 em validação local; Discovery e gates F-01/F-02/F-04 pendentes)",
+      "status": "Em Desenvolvimento (US01.001–US01.004 aceitas; US01.002 validada pelo responsável após hx-configurar-app; primeiro deploy, Discovery e gates F-01/F-02/F-04 pendentes)",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null,
