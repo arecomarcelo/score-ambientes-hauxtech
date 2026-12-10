@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-08T17:34:18-03:00",
+  "updated_at": "2026-12-10T17:42:34-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
       "label": "HauxTech",
       "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
-        "percentual": 94,
-        "atual": 696,
+        "percentual": 95,
+        "atual": 703,
         "total": 742,
         "unidade": "etapas"
       },
@@ -250,11 +250,11 @@
       "nome": "CoreFlow Supply",
       "ambiente": "hauxtech",
       "categoria": "Aplicação",
-      "subtitulo": "Em Desenvolvimento (US01.001–US01.004 aceitas; US02.001 aceita como Discovery qualitativa limitada n=1; US02.002 próxima; primeiro deploy e gates F-01/F-02/F-04 pendentes)",
-      "implantacao": 19,
+      "subtitulo": "Em Desenvolvimento (US01.001–US01.004, US02.001, US03.002–US03.003, US04.001–US04.002 e US05.003 aceitas; US02.002/US02.004/US03.001 abertas; US05.001 com regras definidas, candidato aguarda aceite visual; F-01/F-02/F-04 e primeiro deploy pendentes)",
+      "implantacao": 46,
       "atualizacao": null,
       "auditada": null,
-      "status": "Em Desenvolvimento (US01.001–US01.004 aceitas; US02.001 aceita como Discovery qualitativa limitada n=1; US02.002 próxima; primeiro deploy e gates F-01/F-02/F-04 pendentes)",
+      "status": "Em Desenvolvimento (US01.001–US01.004, US02.001, US03.002–US03.003, US04.001–US04.002 e US05.003 aceitas; US02.002/US02.004/US03.001 abertas; US05.001 com regras definidas, candidato aguarda aceite visual; F-01/F-02/F-04 e primeiro deploy pendentes)",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null,
@@ -310,7 +310,7 @@
   "insights": [
     {
       "titulo": "HauxTech: todas as apps no novo padrão visual.",
-      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 94%."
+      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 95%."
     }
   ],
   "notas": [],
