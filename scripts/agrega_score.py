@@ -2,9 +2,9 @@
 """agrega_score.py — junta os payloads públicos de cada ambiente no score-data.json lido pela landing.
 
 Separação dos ambientes (Fase 10, D07/D08, 27/10/2026): cada repositório privado
-(hauxtech-documentacao e oficial-documentacao) publica só o próprio payload
-(score-data-hauxtech.json, score-data-oficial.json) com o publica_score.sh dele; este script
-combina os dois no formato que a index.html já consome. Não lê nada fora deste repositório.
+(hauxtech-documentacao, oficial-documentacao e, desde 14/12/2026, volt-documentacao) publica só
+o próprio payload (score-data-<ambiente>.json) com o publica_score.sh dele; este script
+combina os três no formato que a index.html já consome. Não lê nada fora deste repositório.
 
 Uso (na raiz do repositório):
     python3 scripts/agrega_score.py            # grava score-data.json
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-AMBIENTES = ("hauxtech", "oficial")
+AMBIENTES = ("hauxtech", "oficial", "volt")
 PROIBIDOS = [
     "/home/areco", "/media/areco", "git@github.com", "gho_", "ghp_", "VPS Contabo", "Hostinger",
     "OpenLiteSpeed", "Nginx Proxy Manager", "PostgreSQL único compartilhado", "sga_multiapp", "sga_db_local",
@@ -50,25 +50,25 @@ def sem_repetir(*listas):
 
 
 def agrega():
-    hx, of = carrega("hauxtech"), carrega("oficial")
-    nomes = [a["nome"] for a in hx["apps"]] + [a["nome"] for a in of["apps"]]
+    dados = {amb: carrega(amb) for amb in AMBIENTES}
+    nomes = [a["nome"] for d in dados.values() for a in d["apps"]]
     repetidos = {n for n in nomes if nomes.count(n) > 1}
     if repetidos:
-        sys.exit(f"❌ apps nos dois ambientes: {', '.join(sorted(repetidos))}")
+        sys.exit(f"❌ apps em mais de um ambiente: {', '.join(sorted(repetidos))}")
     payload = {
-        "schema_version": hx.get("schema_version") or of.get("schema_version"),
-        "updated_at": max(hx["updated_at"], of["updated_at"]),
-        "source_label": hx.get("source_label") or of.get("source_label"),
+        "schema_version": dados["hauxtech"].get("schema_version"),
+        "updated_at": max(d["updated_at"] for d in dados.values()),
+        "source_label": dados["hauxtech"].get("source_label"),
         # cada ambiente leva os próprios destaques e notas: a landing mostra uma página por
         # ambiente desde 04/12/2026 (as listas gerais abaixo ficam para compatibilidade)
         "ambientes": {
-            "hauxtech": {**hx["ambientes"]["hauxtech"], "insights": hx.get("insights", []), "notas": hx.get("notas", [])},
-            "oficial": {**of["ambientes"]["oficial"], "insights": of.get("insights", []), "notas": of.get("notas", [])},
+            amb: {**d["ambientes"][amb], "insights": d.get("insights", []), "notas": d.get("notas", [])}
+            for amb, d in dados.items()
         },
-        "apps": hx["apps"] + of["apps"],
-        "insights": sem_repetir(hx.get("insights", []), of.get("insights", [])),
+        "apps": [app for d in dados.values() for app in d["apps"]],
+        "insights": sem_repetir(*(d.get("insights", []) for d in dados.values())),
         # as notas gerais do Oficial vêm primeiro, mantendo a ordem que a landing já exibia
-        "notas": sem_repetir(of.get("notas", []), hx.get("notas", [])),
+        "notas": sem_repetir(*(dados[amb].get("notas", []) for amb in ("oficial", "hauxtech", "volt"))),
     }
     bruto = json.dumps(payload, ensure_ascii=False)
     encontrados = [p for p in PROIBIDOS if p in bruto]
@@ -93,8 +93,8 @@ def main():
         novo = dict(payload)
         novo.pop("updated_at", None)
         if atual != novo:
-            sys.exit("⚠️  score-data.json difere do agregado dos dois ambientes")
-        print("✅ score-data.json é o agregado dos dois ambientes")
+            sys.exit("⚠️  score-data.json difere do agregado dos ambientes")
+        print("✅ score-data.json é o agregado dos ambientes")
         return
     destino.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"✅ score-data.json agregado: {len(payload['apps'])} apps, updated_at {payload['updated_at']}")

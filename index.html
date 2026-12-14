@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Score de Ambientes — HauxTech</title>
-<meta name="description" content="Painel público de acompanhamento da implantação das aplicações dos ambientes HauxTech e Oficial.">
+<meta name="description" content="Painel público de acompanhamento da implantação das aplicações dos ambientes HauxTech, Oficial e Volt.">
 <style>
-/* VOICE work: painel de acompanhamento lido por quem gere os dois ambientes
-   IDEA o Score de Ambientes em três páginas (visão geral, HauxTech, Oficial), layout de 04/12/2026
-   PICTURE dois anéis de implantação lado a lado na visão geral; nas páginas de ambiente, a lista de apps agrupada por tipo
-   COLOUR fundo #0f1117 da landing atual, verde HauxTech #50fa7b, amarelo Oficial #f7c948, ciano de apoio
+/* VOICE work: painel de acompanhamento lido por quem gere os três ambientes
+   IDEA o Score de Ambientes em quatro páginas (visão geral, HauxTech, Oficial, Volt), layout de 04/12/2026, Volt desde 14/12/2026
+   PICTURE dois anéis de implantação lado a lado na visão geral e o do Volt abaixo, na largura toda; nas páginas de ambiente, a lista de apps agrupada por tipo
+   COLOUR fundo #0f1117 da landing atual, verde HauxTech #50fa7b, amarelo Oficial #f7c948, ciano Volt #00c2e0, ciano claro de apoio
    TYPE a pilha sans da landing atual (Segoe UI/Roboto/Ubuntu)
    LAYOUT laptop: cabeçalho + duas colunas; 720px: colunas mantidas; celular: tudo empilhado */
-:root{color-scheme:dark;--bg:#0f1117;--panel:#171a24;--panel2:#1e2230;--ink:#f4f6fb;--muted:#a8b0c3;--subtle:#7b839a;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);--haux:#50fa7b;--oficial:#f7c948;--cyan:#8be9fd;--orange:#ffb86c;--red:#ff6b86;--acc:var(--cyan);--sans:"Segoe UI",Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:dark;--bg:#0f1117;--panel:#171a24;--panel2:#1e2230;--ink:#f4f6fb;--muted:#a8b0c3;--subtle:#7b839a;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);--haux:#50fa7b;--oficial:#f7c948;--volt:#00c2e0;--cyan:#8be9fd;--orange:#ffb86c;--red:#ff6b86;--acc:var(--cyan);--sans:"Segoe UI",Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:15px/1.5 var(--sans);overflow-x:clip}
@@ -37,6 +37,7 @@ h2{font-size:22px;letter-spacing:-.01em;margin:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px}
 /* visão geral */
 .envs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.env:nth-child(3){grid-column:1/-1}
 .env{padding:24px;display:grid;gap:20px;border-top:3px solid var(--acc)}
 .env-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
 .ring{--v:0;width:148px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--panel) 0 60%,transparent 61%),conic-gradient(var(--acc) calc(var(--v)*1%),rgba(255,255,255,.08) 0);display:grid;place-items:center;text-align:center}
@@ -112,11 +113,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><img src="assets/logo-hauxtech.png" alt=""><div><b>Score de Ambientes</b><small>HauxTech Soluções · Oficial Sport</small></div></div>
+  <div class="brand"><img src="assets/logo-hauxtech.png" alt=""><div><b>Score de Ambientes</b><small>HauxTech Soluções · Oficial Sport · Oficial Volt</small></div></div>
   <nav class="nav" aria-label="Páginas">
     <a href="#visao-geral" data-p="visao-geral">Visão geral</a>
     <a href="#hauxtech" data-p="hauxtech"><i style="background:var(--haux)"></i>HauxTech</a>
     <a href="#oficial" data-p="oficial"><i style="background:var(--oficial)"></i>Oficial</a>
+    <a href="#volt" data-p="volt"><i style="background:var(--volt)"></i>Volt</a>
   </nav>
   <span class="upd" id="upd">carregando…</span>
 </div></header>
@@ -124,14 +126,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 HauxTech. Todos os direitos reservados.</span><span>Tecnologia com Espírito · Goiânia, Brasil</span></div></footer>
 <script>
 {
-const ENV={hauxtech:{label:'HauxTech',acc:'var(--haux)'},oficial:{label:'Oficial',acc:'var(--oficial)'}};
+const ENV={hauxtech:{label:'HauxTech',acc:'var(--haux)'},oficial:{label:'Oficial',acc:'var(--oficial)'},volt:{label:'Volt',acc:'var(--volt)',and:'var(--orange)'}};
+const AMBS=Object.keys(ENV);
 const TIPOS=[['web','Web'],['mobile','Mobile'],['desktop','Desktop'],['servico','Serviços e módulos'],['estrutura','Portal e estrutura']];
 const SERV=['monitor-vps','rpa','relatorios','chamados'],ESTR=['portal_hauxtech','multi-aplicacao'];
 // reserva para payloads antigos (schema 1.x), sem tipo/nome_exibicao
 const tipoDe=a=>a.tipo||(/-mobile$|Mobile$/.test(a.nome)?'mobile':/Desktop$/.test(a.nome)?'desktop':SERV.includes(a.nome)?'servico':ESTR.includes(a.nome)?'estrutura':'web');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,b)=>b?Math.round(a/b*100):0;
-let D=null;const state={hauxtech:{tipo:'todos',sit:'todas',q:''},oficial:{tipo:'todos',sit:'todas',q:''}};
+const napps=n=>n===1?'app':'apps';
+let D=null;const state=Object.fromEntries(AMBS.map(k=>[k,{tipo:'todos',sit:'todas',q:''}]));
 
 function prep(a,todos){
   const nome=a.nome_exibicao||a.nome,tipo=tipoDe(a);
@@ -162,20 +166,20 @@ function envStats(env){
 }
 function minis(s){
   const m=[];
-  if(s.e.atualizacao)m.push(['Padrão visual',`${s.e.atualizacao.percentual}%`,`${s.e.atualizacao.atual} de ${s.e.atualizacao.total} apps`]);
+  if(s.e.atualizacao)m.push(['Padrão visual',`${s.e.atualizacao.percentual}%`,`${s.e.atualizacao.atual} de ${s.e.atualizacao.total} ${napps(s.e.atualizacao.total)}`]);
   const mob=s.apps.filter(a=>a.tipo==='mobile');
   if(mob.length){const f=mob.filter(a=>a.sit==='fin').length,an=mob.filter(a=>a.sit==='and').length,ni=mob.filter(a=>a.sit==='ni').length;
     m.push(['Versões mobile',`${f} de ${mob.length}`,[f===mob.length?'todas concluídas':'concluídas',an?`${an} em andamento`:'',ni?`${ni} não ${ni>1?'iniciadas':'iniciada'}`:''].filter(Boolean).join(' · ')]);}
-  if(s.aud.t)m.push(['Auditadas',`${pct(s.aud.n,s.aud.t)}%`,`${s.aud.n} de ${s.aud.t} apps`]);
-  if(s.api.t)m.push(['Com API REST',`${s.api.n}`,`de ${s.api.t} apps aplicáveis`]);
+  if(s.aud.t)m.push(['Auditadas',`${pct(s.aud.n,s.aud.t)}%`,`${s.aud.n} de ${s.aud.t} ${napps(s.aud.t)}`]);
+  if(s.api.t)m.push(['Com API REST',`${s.api.n}`,`de ${s.api.t} ${s.api.t===1?'app aplicável':'apps aplicáveis'}`]);
   return `<div class="minis">${m.map(x=>`<div class="mini"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>`;
 }
 function split(env,e){
   return `<div class="split"><div><span>Etapas concluídas</span><span class="bar"><i style="--w:${e.implantacao.percentual}%"></i></span><span>${e.implantacao.atual}/${e.implantacao.total}</span></div></div>`;
 }
 function ring(p,lab){return `<div class="ring" style="--v:${p}" role="img" aria-label="${lab} ${p} por cento"><div><b>${p}%</b><small>${lab}</small></div></div>`}
-function statusBar(s){
-  const t=s.apps.length,seg=[['fin',s.fin,'var(--acc)','Finalizadas'],['and',s.and,'var(--cyan)','Em andamento'],['ni',s.ni,'rgba(255,255,255,.18)','Não iniciadas']];
+function statusBar(s,env){
+  const t=s.apps.length,seg=[['fin',s.fin,'var(--acc)','Finalizadas'],['and',s.and,ENV[env].and||'var(--cyan)','Em andamento'],['ni',s.ni,'rgba(255,255,255,.18)','Não iniciadas']];
   return `<div><div class="stack" role="img" aria-label="Situação das apps">${seg.map(x=>x[1]?`<i style="width:${x[1]/t*100}%;background:${x[2]}"></i>`:'').join('')}</div>
   <div class="legend">${seg.map(x=>`<span><span class="sw" style="background:${x[2]}"></span>${x[3]} <em>${x[1]}</em></span>`).join('')}</div></div>`;
 }
@@ -187,13 +191,15 @@ function overview(){
       <div class="env-head">${ring(e.implantacao.percentual,'implantação')}
         <div><h2>Ambiente ${ENV[env].label}</h2><p>${esc(e.descricao)}</p>${split(env,e)}</div></div>
       ${minis(s)}
-      ${statusBar(s)}
+      ${statusBar(s,env)}
       <div class="types">${tc.map(x=>`<span>${x[0]} ${x[1]}</span>`).join('')}</div>
-      <a class="go" href="#${env}">Ver as ${s.apps.length} apps do ${ENV[env].label}</a>
+      <a class="go" href="#${env}">${s.apps.length===1?'Ver a app':`Ver as ${s.apps.length} apps`} do ${ENV[env].label}</a>
     </article>`};
-  return `<h1>Dois ambientes, ${D.hauxtech.apps.length+D.oficial.apps.length} aplicações</h1>
-  <p class="lead">O HauxTech está em ${esc(D.hauxtech.ambientes.hauxtech.implantacao.percentual)}% de implantação. O Oficial está em ${esc(D.oficial.ambientes.oficial.implantacao.percentual)}%, com as apps web em produção e os apps mobile em andamento.</p>
-  <div class="envs">${card('hauxtech')}${card('oficial')}</div>`;
+  const ativos=AMBS.filter(k=>D[k].apps.length),num=['','Um ambiente','Dois ambientes','Três ambientes'][ativos.length];
+  const volt=D.volt.apps.length?` O Volt, o mais novo, está em ${esc(D.volt.ambientes.volt.implantacao.percentual)}%.`:'';
+  return `<h1>${num}, ${ativos.reduce((t,k)=>t+D[k].apps.length,0)} aplicações</h1>
+  <p class="lead">O HauxTech está em ${esc(D.hauxtech.ambientes.hauxtech.implantacao.percentual)}% de implantação. O Oficial está em ${esc(D.oficial.ambientes.oficial.implantacao.percentual)}%, com as apps web em produção e os apps mobile em andamento.${volt}</p>
+  <div class="envs">${ativos.map(card).join('')}</div>`;
 }
 
 function rowHTML(a){
@@ -237,7 +243,7 @@ function envPage(env){
 
 const view=document.getElementById('view');
 function route(){
-  const p=['hauxtech','oficial'].includes(location.hash.slice(1))?location.hash.slice(1):'visao-geral';
+  const h=location.hash.slice(1),p=AMBS.includes(h)&&D[h].apps.length?h:'visao-geral';
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   view.innerHTML=p==='visao-geral'?overview():envPage(p);
   view.dataset.env=p;window.scrollTo(0,0);
@@ -261,7 +267,7 @@ fetch('./score-data.json',{cache:'no-store'})
  .then(data=>{
    const apps=Array.isArray(data.apps)?data.apps:[];
    D={};
-   for(const env of ['hauxtech','oficial']){
+   for(const env of AMBS){
      const amb=(data.ambientes||{})[env]||{};
      const prefixo=ENV[env].label+':';
      D[env]={ambientes:{[env]:amb},apps:apps.filter(a=>(a.ambiente||a.grupo)===env),
