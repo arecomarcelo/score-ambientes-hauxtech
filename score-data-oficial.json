@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-04T20:27:51-03:00",
+  "updated_at": "2026-12-14T08:44:10-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "oficial": {
       "label": "Oficial",
       "descricao": "Aplicações do ecossistema Oficial: apps web em produção, ferramentas auxiliares e apps mobile.",
       "implantacao": {
-        "percentual": 47,
-        "atual": 377,
-        "total": 802,
+        "percentual": 49,
+        "atual": 390,
+        "total": 791,
         "unidade": "apps + ferramentas"
       },
       "atualizacao": {
@@ -247,21 +247,6 @@
       "nome_exibicao": "Comex Mobile"
     },
     {
-      "nome": "ERP",
-      "ambiente": "oficial",
-      "categoria": "Ferramenta Auxiliar",
-      "subtitulo": "Planejamento — G0/G1 concluídos; código ainda não iniciado",
-      "implantacao": 0,
-      "atualizacao": null,
-      "auditada": null,
-      "status": "Planejamento — G0/G1 concluídos; código ainda não iniciado",
-      "leitura": "Ainda não iniciada.",
-      "ordem": 999,
-      "api": null,
-      "tipo": "web",
-      "nome_exibicao": "Oficial ERP"
-    },
-    {
       "nome": "estoque-mobile",
       "ambiente": "oficial",
       "categoria": "Ferramenta Auxiliar",
@@ -295,12 +280,12 @@
       "nome": "inventario-mobile",
       "ambiente": "oficial",
       "categoria": "Ferramenta Auxiliar",
-      "subtitulo": "Não Iniciada",
-      "implantacao": 0,
+      "subtitulo": "Em Desenvolvimento",
+      "implantacao": 22,
       "atualizacao": null,
       "auditada": null,
-      "status": "Não Iniciada",
-      "leitura": "Ainda não iniciada.",
+      "status": "Em Desenvolvimento",
+      "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null,
       "tipo": "mobile",
@@ -419,7 +404,7 @@
     },
     {
       "titulo": "Oficial: a próxima frente são os apps mobile.",
-      "texto": "2 de 8 apps mobile concluídos e 1 em andamento; os demais seguem os planejamentos aprovados."
+      "texto": "2 de 8 apps mobile concluídos e 2 em andamento; os demais seguem os planejamentos aprovados."
     }
   ],
   "notas": [
