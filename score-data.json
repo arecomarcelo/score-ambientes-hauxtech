@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-14T11:40:22-03:00",
+  "updated_at": "2026-12-14T16:40:41-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -60,9 +60,9 @@
       "label": "Volt",
       "descricao": "Aplicações da empresa Oficial Volt, a começar pelo Volt ERP.",
       "implantacao": {
-        "percentual": 32,
-        "atual": 6,
-        "total": 19,
+        "percentual": 35,
+        "atual": 7,
+        "total": 20,
         "unidade": "etapas"
       },
       "atualizacao": {
@@ -771,7 +771,7 @@
       "ambiente": "volt",
       "categoria": "Aplicação",
       "subtitulo": "Em Desenvolvimento",
-      "implantacao": 57,
+      "implantacao": 62,
       "atualizacao": null,
       "auditada": false,
       "status": "Em Desenvolvimento",
