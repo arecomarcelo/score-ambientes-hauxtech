@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-14T08:44:08-03:00",
+  "updated_at": "2026-12-14T11:40:22-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "volt": {
       "label": "Volt",
       "descricao": "Aplicações da empresa Oficial Volt, a começar pelo Volt ERP.",
       "implantacao": {
-        "percentual": 8,
-        "atual": 1,
-        "total": 12,
+        "percentual": 32,
+        "atual": 6,
+        "total": 19,
         "unidade": "etapas"
       },
       "atualizacao": {
@@ -26,7 +26,7 @@
       "ambiente": "volt",
       "categoria": "Aplicação",
       "subtitulo": "Em Desenvolvimento",
-      "implantacao": 8,
+      "implantacao": 17,
       "atualizacao": 0,
       "auditada": false,
       "status": "Em Desenvolvimento",
@@ -35,6 +35,21 @@
       "api": false,
       "tipo": "web",
       "nome_exibicao": "Volt ERP"
+    },
+    {
+      "nome": "Volt RPA",
+      "ambiente": "volt",
+      "categoria": "Aplicação",
+      "subtitulo": "Em Desenvolvimento",
+      "implantacao": 57,
+      "atualizacao": null,
+      "auditada": false,
+      "status": "Em Desenvolvimento",
+      "leitura": "Em avanço no consolidado atual.",
+      "ordem": 1,
+      "api": null,
+      "tipo": "servico",
+      "nome_exibicao": "Volt RPA"
     }
   ],
   "insights": [],
