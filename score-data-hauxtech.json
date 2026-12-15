@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-12T18:16:33-03:00",
+  "updated_at": "2026-12-15T09:21:13-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
       "label": "HauxTech",
       "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
-        "percentual": 92,
-        "atual": 716,
-        "total": 775,
+        "percentual": 85,
+        "atual": 725,
+        "total": 852,
         "unidade": "etapas"
       },
       "atualizacao": {
@@ -232,6 +232,36 @@
       "nome_exibicao": "CoreFlow Media"
     },
     {
+      "nome": "CoreFlow Mobile Ops",
+      "ambiente": "hauxtech",
+      "categoria": "Aplicação",
+      "subtitulo": "Não Iniciada (planejamento formal; SP00a do cliente KMP pendente)",
+      "implantacao": 0,
+      "atualizacao": null,
+      "auditada": null,
+      "status": "Não Iniciada (planejamento formal; SP00a do cliente KMP pendente)",
+      "leitura": "Ainda não iniciada.",
+      "ordem": 999,
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Mobile Ops"
+    },
+    {
+      "nome": "CoreFlow Mobile Platform",
+      "ambiente": "hauxtech",
+      "categoria": "Aplicação",
+      "subtitulo": "Em Desenvolvimento (fundação e API inicial de pareamento; primeiro deploy pendente)",
+      "implantacao": 24,
+      "atualizacao": null,
+      "auditada": null,
+      "status": "Em Desenvolvimento (fundação e API inicial de pareamento; primeiro deploy pendente)",
+      "leitura": "Em avanço no consolidado atual.",
+      "ordem": 999,
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Mobile Platform"
+    },
+    {
       "nome": "CoreFlow People",
       "ambiente": "hauxtech",
       "categoria": "Aplicação Finalizada",
@@ -325,7 +355,7 @@
   "insights": [
     {
       "titulo": "HauxTech: todas as apps no novo padrão visual.",
-      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 92%."
+      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 85%."
     }
   ],
   "notas": [],
