@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T09:31:22-03:00",
+  "updated_at": "2026-12-15T10:31:56-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -187,6 +187,21 @@
       "nome_exibicao": "CoreFlow Finance"
     },
     {
+      "nome": "CoreFlow Gym AI",
+      "ambiente": "hauxtech",
+      "categoria": "Aplicação",
+      "subtitulo": "Planejamento concluído (16/09/2026) — aguardando início",
+      "implantacao": 0,
+      "atualizacao": null,
+      "auditada": null,
+      "status": "Planejamento concluído (16/09/2026) — aguardando início",
+      "leitura": "Ainda não iniciada.",
+      "ordem": 999,
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Gym AI"
+    },
+    {
       "nome": "CoreFlow Infra",
       "ambiente": "hauxtech",
       "categoria": "Aplicação Finalizada",
@@ -215,6 +230,21 @@
       "api": null,
       "tipo": "mobile",
       "nome_exibicao": "CoreFlow Infra Mobile"
+    },
+    {
+      "nome": "CoreFlow Lex AI",
+      "ambiente": "hauxtech",
+      "categoria": "Aplicação",
+      "subtitulo": "Não Iniciada (gate de preparação fechado em 15/12/2026; planejamento e matriz de segurança aprovados; sem código)",
+      "implantacao": 0,
+      "atualizacao": null,
+      "auditada": null,
+      "status": "Não Iniciada (gate de preparação fechado em 15/12/2026; planejamento e matriz de segurança aprovados; sem código)",
+      "leitura": "Ainda não iniciada.",
+      "ordem": 999,
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Lex AI"
     },
     {
       "nome": "CoreFlow Media",
