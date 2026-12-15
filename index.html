@@ -129,9 +129,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const ENV={hauxtech:{label:'HauxTech',acc:'var(--haux)'},oficial:{label:'Oficial',acc:'var(--oficial)'},volt:{label:'Volt',acc:'var(--volt)',and:'var(--orange)'}};
 const AMBS=Object.keys(ENV);
 const TIPOS=[['web','Web'],['mobile','Mobile'],['desktop','Desktop'],['servico','Serviços e módulos'],['estrutura','Portal e estrutura']];
-const SERV=['monitor-vps','rpa','relatorios','chamados'],ESTR=['portal_hauxtech','multi-aplicacao'];
+const SERV=['monitor-vps','rpa','relatorios','chamados','CoreFlow Mobile Platform'],ESTR=['portal_hauxtech','multi-aplicacao'];
+const NOMES_MOBILE=['CoreFlow Mobile Ops'];
 // reserva para payloads antigos (schema 1.x), sem tipo/nome_exibicao
-const tipoDe=a=>a.tipo||(/-mobile$|Mobile$/.test(a.nome)?'mobile':/Desktop$/.test(a.nome)?'desktop':SERV.includes(a.nome)?'servico':ESTR.includes(a.nome)?'estrutura':'web');
+const tipoDe=a=>a.tipo||(NOMES_MOBILE.includes(a.nome)||/-mobile$|Mobile$/.test(a.nome)?'mobile':/Desktop$/.test(a.nome)?'desktop':SERV.includes(a.nome)?'servico':ESTR.includes(a.nome)?'estrutura':'web');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const napps=n=>n===1?'app':'apps';
