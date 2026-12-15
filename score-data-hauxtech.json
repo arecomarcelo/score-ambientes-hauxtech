@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T09:21:13-03:00",
+  "updated_at": "2026-12-15T09:31:22-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -243,7 +243,7 @@
       "leitura": "Ainda não iniciada.",
       "ordem": 999,
       "api": null,
-      "tipo": "web",
+      "tipo": "mobile",
       "nome_exibicao": "CoreFlow Mobile Ops"
     },
     {
@@ -258,7 +258,7 @@
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null,
-      "tipo": "web",
+      "tipo": "servico",
       "nome_exibicao": "CoreFlow Mobile Platform"
     },
     {
