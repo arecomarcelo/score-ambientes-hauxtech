@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T10:43:09-03:00",
+  "updated_at": "2026-12-15T10:53:23-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -225,6 +225,21 @@
       "api": true,
       "tipo": "web",
       "nome_exibicao": "CoreFlow Charge"
+    },
+    {
+      "nome": "CoreFlow Connect",
+      "ambiente": "hauxtech",
+      "categoria": "Aplicação",
+      "subtitulo": "Não Iniciada (gate SP00 fechado em 15/12/2026; preparação documental concluída; sem código)",
+      "implantacao": 0,
+      "atualizacao": null,
+      "auditada": null,
+      "status": "Não Iniciada (gate SP00 fechado em 15/12/2026; preparação documental concluída; sem código)",
+      "leitura": "Ainda não iniciada.",
+      "ordem": 999,
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Connect"
     },
     {
       "nome": "CoreFlow Finance",
