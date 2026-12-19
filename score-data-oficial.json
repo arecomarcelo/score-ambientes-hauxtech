@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-19T18:56:10-03:00",
+  "updated_at": "2026-12-19T19:19:25-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "oficial": {
       "label": "Oficial",
       "descricao": "Aplicações do ecossistema Oficial: apps web em produção, ferramentas auxiliares e apps mobile.",
       "implantacao": {
-        "percentual": 54,
-        "atual": 429,
+        "percentual": 55,
+        "atual": 433,
         "total": 791,
         "unidade": "apps + ferramentas"
       },
@@ -221,7 +221,7 @@
       "ambiente": "oficial",
       "categoria": "Ferramenta Auxiliar",
       "subtitulo": "Em Desenvolvimento",
-      "implantacao": 85,
+      "implantacao": 92,
       "atualizacao": null,
       "auditada": null,
       "status": "Em Desenvolvimento",
