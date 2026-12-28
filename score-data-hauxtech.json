@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-15T13:13:58-03:00",
+  "updated_at": "2026-12-28T13:54:04-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -9,7 +9,7 @@
       "implantacao": {
         "percentual": 85,
         "atual": 725,
-        "total": 852,
+        "total": 851,
         "unidade": "etapas"
       },
       "atualizacao": {
@@ -313,7 +313,7 @@
       "subtitulo": "Em Desenvolvimento (no ar desde 12/12/2026; uso interno HauxTech)",
       "implantacao": 18,
       "atualizacao": null,
-      "auditada": null,
+      "auditada": true,
       "status": "Em Desenvolvimento (no ar desde 12/12/2026; uso interno HauxTech)",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
@@ -401,7 +401,7 @@
       "ambiente": "hauxtech",
       "categoria": "Aplicação",
       "subtitulo": "Em Desenvolvimento",
-      "implantacao": 73,
+      "implantacao": 76,
       "atualizacao": null,
       "auditada": null,
       "status": "Em Desenvolvimento",
