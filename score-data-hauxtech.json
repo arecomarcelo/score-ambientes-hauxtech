@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-30T23:47:32-03:00",
+  "updated_at": "2026-12-31T14:15:10-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -8,7 +8,7 @@
       "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
         "percentual": 90,
-        "atual": 761,
+        "atual": 762,
         "total": 850,
         "unidade": "etapas"
       },
@@ -401,7 +401,7 @@
       "ambiente": "hauxtech",
       "categoria": "Aplicação",
       "subtitulo": "Em Desenvolvimento",
-      "implantacao": 76,
+      "implantacao": 80,
       "atualizacao": null,
       "auditada": null,
       "status": "Em Desenvolvimento",
