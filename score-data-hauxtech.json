@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-31T14:15:10-03:00",
+  "updated_at": "2026-12-31T18:33:19-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
@@ -155,6 +155,21 @@
       "api": null,
       "tipo": "web",
       "nome_exibicao": "Automação Alfandegária"
+    },
+    {
+      "nome": "CoreFlow Admin",
+      "ambiente": "hauxtech",
+      "categoria": "Aplicação",
+      "subtitulo": "Não Iniciada (planejamento aprovado em 31/12/2026; próxima da sequência, a partir da SP00; sem código)",
+      "implantacao": 0,
+      "atualizacao": null,
+      "auditada": null,
+      "status": "Não Iniciada (planejamento aprovado em 31/12/2026; próxima da sequência, a partir da SP00; sem código)",
+      "leitura": "Ainda não iniciada.",
+      "ordem": 999,
+      "api": null,
+      "tipo": "web",
+      "nome_exibicao": "CoreFlow Admin"
     },
     {
       "nome": "CoreFlow Assets",
