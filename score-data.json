@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-29T14:52:56-03:00",
+  "updated_at": "2026-12-30T23:47:32-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
       "label": "HauxTech",
       "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
-        "percentual": 88,
-        "atual": 752,
-        "total": 851,
+        "percentual": 90,
+        "atual": 761,
+        "total": 850,
         "unidade": "etapas"
       },
       "atualizacao": {
@@ -21,7 +21,7 @@
       "insights": [
         {
           "titulo": "HauxTech: todas as apps no novo padrão visual.",
-          "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 88%."
+          "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 90%."
         }
       ],
       "notas": []
@@ -515,11 +515,11 @@
       "nome": "StreamKeeper Desktop",
       "ambiente": "hauxtech",
       "categoria": "Aplicação",
-      "subtitulo": "Em Desenvolvimento (SP00 a SP04 concluídas, SP05 em validação, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
-      "implantacao": 75,
+      "subtitulo": "Em Desenvolvimento (SP00 a SP05 concluídas e auditoria final feita; falta a versão 1.0.0, prevista para depois da atualização do Pillow em 02/01/2027; app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
+      "implantacao": 98,
       "atualizacao": null,
-      "auditada": null,
-      "status": "Em Desenvolvimento (SP00 a SP04 concluídas, SP05 em validação, app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
+      "auditada": true,
+      "status": "Em Desenvolvimento (SP00 a SP05 concluídas e auditoria final feita; falta a versão 1.0.0, prevista para depois da atualização do Pillow em 02/01/2027; app desktop 100% local para Linux e Windows, Django embarcado com pywebview e SQLite; iniciada em 23/11/2026)",
       "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null,
@@ -950,7 +950,7 @@
   "insights": [
     {
       "titulo": "HauxTech: todas as apps no novo padrão visual.",
-      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 88%."
+      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 90%."
     },
     {
       "titulo": "Oficial: apps web em produção e auditadas.",
