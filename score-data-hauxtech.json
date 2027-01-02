@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-31T18:33:19-03:00",
+  "updated_at": "2027-01-02T14:43:26-03:00",
   "source_label": "Score de Implantação consolidado",
   "ambientes": {
     "hauxtech": {
       "label": "HauxTech",
       "descricao": "Aplicações próprias do ecossistema HauxTech, com produtos em produção e módulos em desenvolvimento.",
       "implantacao": {
-        "percentual": 90,
-        "atual": 762,
-        "total": 850,
+        "percentual": 86,
+        "atual": 771,
+        "total": 893,
         "unidade": "etapas"
       },
       "atualizacao": {
@@ -160,12 +160,12 @@
       "nome": "CoreFlow Admin",
       "ambiente": "hauxtech",
       "categoria": "Aplicação",
-      "subtitulo": "Não Iniciada (planejamento aprovado em 31/12/2026; próxima da sequência, a partir da SP00; sem código)",
-      "implantacao": 0,
+      "subtitulo": "Em Desenvolvimento (SP01 validada no ambiente local; faltam porta e VPN na VPS; sem deploy)",
+      "implantacao": 21,
       "atualizacao": null,
       "auditada": null,
-      "status": "Não Iniciada (planejamento aprovado em 31/12/2026; próxima da sequência, a partir da SP00; sem código)",
-      "leitura": "Ainda não iniciada.",
+      "status": "Em Desenvolvimento (SP01 validada no ambiente local; faltam porta e VPN na VPS; sem deploy)",
+      "leitura": "Em avanço no consolidado atual.",
       "ordem": 999,
       "api": null,
       "tipo": "web",
@@ -505,7 +505,7 @@
   "insights": [
     {
       "titulo": "HauxTech: todas as apps no novo padrão visual.",
-      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 90%."
+      "texto": "As 8 apps aplicáveis já adotaram o padrão Holo; a implantação consolidada está em 86%."
     }
   ],
   "notas": [],
